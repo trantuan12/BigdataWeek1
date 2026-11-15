@@ -2,7 +2,7 @@
   "member_id": "24022484",
   "member_name": "Trần Anh Tuấn",
   "role": "A",
-  "recorded_at_utc": "2026-11-01T18:18:52.441222+00:00",
+  "recorded_at_utc": "2026-11-14T22:42:25.989939+00:00",
   "execution_mode": "AUTOMATED_LIVE_DELTA_READ",
   "predictions": {
     "inputs": "All 16 byte/hash checks pass; baseline is the declared 9610-row course fallback.",

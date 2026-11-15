@@ -2,7 +2,7 @@
   "member_id": "24022306",
   "member_name": "Nguyễn Tùng Dương",
   "role": "C",
-  "recorded_at_utc": "2026-11-08T15:13:09.728014+00:00",
+  "recorded_at_utc": "2026-11-14T22:39:20.381631+00:00",
   "execution_mode": "AUTOMATED_READ_ONLY",
   "predictions": {
     "M01_cardinality": "140 physical revisions reduce to 130 winners and 10 superseded same-key rows.",

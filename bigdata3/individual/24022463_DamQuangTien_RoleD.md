@@ -184,7 +184,14 @@ Các plan formatted lưu `isFinalPlan=false`, thể hiện kế hoạch trước
 - [`benchmark_report.json`](../evidence/benchmark_report.json), [`benchmark_timings.csv`](../evidence/benchmark_timings.csv) — Cấu hình, đáp án, sáu timing và median.
 - [`plan_A.txt`](../evidence/plan_A.txt), [`plan_B.txt`](../evidence/plan_B.txt), [`benchmark_scan_metrics.json`](../evidence/benchmark_scan_metrics.json) — Kế hoạch và metric thực đọc.
 - [`role_D_prediction.json`](../evidence/role_D_prediction.json), [`role_D_check.json`](../evidence/role_D_check.json) — Dự đoán và kết quả kiểm tra trung bình/mẫu số.
-- [`implementation_tests.json`](../evidence/implementation_tests.json) — Bộ 20 test đã thực thi.
+- [`implementation_tests.json`](../evidence/implementation_tests.json) — Bộ 29 test đã thực thi.
+- [`analytics.log`](../evidence/logs/analytics.log), [`benchmark.log`](../evidence/logs/benchmark.log), [`check_role_D.log`](../evidence/logs/check_role_D.log) — Log thực thi truy vấn Q1–Q3, benchmark A/B và kiểm tra Role D.
+
+**Ảnh chụp minh họa thực tế (Spark History Server & Tổng hợp kiểm tra):**
+
+![Spark History Server ghi nhận SQL execution benchmark A/B](../evidence/screenshots/spark_history_ui.png)
+
+![Tổng hợp kết quả chạy kiểm tra 5 task trên Docker](../evidence/screenshots/cli_verification_summary.png)
 
 ---
 
@@ -205,7 +212,7 @@ Phần kiểm tra của Role D tính lại bằng Decimal từ các bản ghi Si
 2. **Ngày 2026-02-02:** Tử số phải là **57283.50**, mẫu số **2489**; mean có trọng số là **23.014665°C**, khác mean-of-means **23.016459°C**. Count theo site: `zone-1=625`, `zone-2=625`, `zone-3=620`, `zone-4=619`.
 3. **Tính nhất quán nguồn:** Q2 phải ghi Gold v1, source Silver v1; các replica benchmark không làm count vận hành tăng thành 971.000.
 
-Dự đoán được ghi trước khi kiểm tra tại thời điểm `2026-11-01T18:18:51.251949+00:00` trong `role_D_prediction.json`.
+Dự đoán được ghi trước khi kiểm tra tại thời điểm `2026-11-14T22:43:37.558258+00:00` trong `role_D_prediction.json`.
 
 #### 2.3 Thực thi kiểm chứng độc lập
 
@@ -257,7 +264,7 @@ print('Numerator:', numerator, 'Denominator:', denominator, 'Weighted mean:', we
 | 2026-02-06 | 2145.00 | 100 | 21.450000 | 21.450000 |
 
 
-Kết quả kiểm tra hoàn tất lúc `2026-11-01T18:18:51.404752+00:00`: **10/10 assertion đạt**. Chi tiết giá trị quan sát nằm trong `role_D_check.json`. Chương trình đọc các bằng chứng, không ghi bảng Delta và không chạy lại sáu phép đo.
+Kết quả kiểm tra hoàn tất lúc `2026-11-14T22:43:37.682430+00:00`: **10/10 assertion đạt**. Chi tiết giá trị quan sát nằm trong `role_D_check.json`. Chương trình đọc các bằng chứng, không ghi bảng Delta và không chạy lại sáu phép đo.
 
 Với ngày 02-02, các site có 625, 625, 620 và 619 quan sát nên phải có trọng số khác nhau khi rollup. Ngày 05-02 cũng có count site khác nhau, cho thấy chênh lệch không chỉ xuất hiện ở một ví dụ. Ngày có count site bằng nhau có thể cho hai mean trùng nhau; điều đó không làm phép AVG các mean trở thành công thức tổng quát đúng.
 

@@ -113,6 +113,13 @@ Vai trò của tôi ({{MEMBER_B_NAME}} — Thành viên B) là phụ trách mô 
 - [`role_B_prediction.json`](../../evidence/role_B_prediction.json), [`role_B_gold_model.json`](../../evidence/role_B_gold_model.json), [`role_B_check.json`](../../evidence/role_B_check.json), [`role_B_unit_tests.json`](../../evidence/role_B_unit_tests.json) — Dự đoán trước khi chạy, kết quả kiểm tra mô hình `B01`–`B04`, kết quả kiểm tra chéo `B_CHECK_C` (**{{N_CHECKS}}/{{N_CHECKS}} checks PASS**) và bộ 5 unit tests của Role B.
 - [`bootstrap.json`](../../evidence/bootstrap.json), [`state.json`](../../evidence/state.json), [`live_table_verification.json`](../../evidence/live_table_verification.json) — Trạng thái khởi tạo ba bảng Delta, phiên bản ghim và xác minh trực tiếp lịch sử giao dịch Delta.
 - [`gold_baseline.json`](../../evidence/gold_baseline.json), [`gold_after_batch02.json`](../../evidence/gold_after_batch02.json), [`Q2_weighted_day.json`](../../evidence/Q2_weighted_day.json) — Kết quả xuất bảng Gold ở `v0` (16 nhóm), `v1` (20 nhóm) và bảng đối chiếu trung bình ngày có trọng số.
+- [`bootstrap.log`](../../evidence/logs/bootstrap.log), [`verify_live.log`](../../evidence/logs/verify_live.log) — Log khởi tạo các tầng bảng Delta và xác minh trực tiếp bảng sống trên S3A.
+
+**Ảnh chụp minh họa thực tế (Lưu trữ bảng Delta trên MinIO & Kết quả kiểm tra):**
+
+![Các tầng bảng Bronze/Silver/Gold trên MinIO S3A](../../evidence/screenshots/minio_lakehouse_tables.png)
+
+![Tổng hợp kết quả chạy kiểm tra 5 task trên Docker](../../evidence/screenshots/cli_verification_summary.png)
 
 ---
 

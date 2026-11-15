@@ -5,7 +5,7 @@
   "java": "17.0.21",
   "hadoop": "3.4.1",
   "spark_master": "spark://spark-master:7077",
-  "application_id": "app-20261101181855-0009",
+  "application_id": "app-20261114224230-0003",
   "timezone": "UTC",
   "aqe": "true",
   "shuffle_partitions": "8",

@@ -112,6 +112,13 @@ Bảng tổng hợp kết quả kiểm tra Task 1:
 - [`evidence/role_A_source_trace.json`](../evidence/role_A_source_trace.json) — Ba mẫu từ snapshot đã ghim về đúng nguồn/ordinal/hash.
 - [`snapshot_binding.json`](../evidence/release_candidate/snapshot_binding.json) — Cặp phiên bản của candidate do E kiểm tra.
 - [`runtime_role_A_check.json`](../evidence/runtime_role_A_check.json), [`role_A_worker_probe.json`](../evidence/role_A_worker_probe.json) — Runtime và placement của lần đối chiếu bổ sung.
+- [`preflight.log`](../evidence/logs/preflight.log), [`check_role_A.log`](../evidence/logs/check_role_A.log) — Log thực thi bước Preflight và kiểm tra độc lập Role A.
+
+**Ảnh chụp minh họa thực tế (Spark Cluster & Kết quả chạy kiểm tra):**
+
+![Cụm Spark Master với 2 worker container ALIVE](../evidence/screenshots/spark_master_ui.png)
+
+![Tổng hợp kết quả chạy kiểm tra 5 task trên Docker](../evidence/screenshots/cli_verification_summary.png)
 
 ---
 
@@ -198,7 +205,7 @@ Kết quả trích xuất từ [`role_A_source_trace.json`](../evidence/role_A_s
   - $\rightarrow$ Khớp 100% dự đoán.
 
 #### 2.5 Kết luận kiểm tra chéo
-Dây chuyền truy vết nguồn gốc (provenance trace) của Thành viên E có thể tái lập ở mức byte và số thứ tự dòng vật lý đối với ba mẫu đã kiểm tra. 16/16 assertion đạt; Gold v1 khớp bản export của candidate và các hash object khớp manifest. Kết quả được ghi lúc `2026-11-01T18:19:26.937991+00:00`; chương trình không ghi bảng Delta. Candidate chưa owner-published, và kết quả chương trình không thay cho phần trình bày kiểm tra chéo của thành viên.
+Dây chuyền truy vết nguồn gốc (provenance trace) của Thành viên E có thể tái lập ở mức byte và số thứ tự dòng vật lý đối với ba mẫu đã kiểm tra. 16/16 assertion đạt; Gold v1 khớp bản export của candidate và các hash object khớp manifest. Kết quả được ghi lúc `2026-11-14T22:43:01.160856+00:00`; chương trình không ghi bảng Delta. Candidate chưa owner-published, và kết quả chương trình không thay cho phần trình bày kiểm tra chéo của thành viên.
 
 ---
 

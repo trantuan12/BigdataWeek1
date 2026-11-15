@@ -144,6 +144,13 @@ Các plan formatted lưu `isFinalPlan=false`, thể hiện kế hoạch trước
 - [`plan_A.txt`](../../evidence/plan_A.txt), [`plan_B.txt`](../../evidence/plan_B.txt), [`benchmark_scan_metrics.json`](../../evidence/benchmark_scan_metrics.json) — Kế hoạch và metric thực đọc.
 - [`role_D_prediction.json`](../../evidence/role_D_prediction.json), [`role_D_check.json`](../../evidence/role_D_check.json) — Dự đoán và kết quả kiểm tra trung bình/mẫu số.
 - [`implementation_tests.json`](../../evidence/implementation_tests.json) — Bộ {{N_TESTS}} test đã thực thi.
+- [`analytics.log`](../../evidence/logs/analytics.log), [`benchmark.log`](../../evidence/logs/benchmark.log), [`check_role_D.log`](../../evidence/logs/check_role_D.log) — Log thực thi truy vấn Q1–Q3, benchmark A/B và kiểm tra Role D.
+
+**Ảnh chụp minh họa thực tế (Spark History Server & Tổng hợp kiểm tra):**
+
+![Spark History Server ghi nhận SQL execution benchmark A/B](../../evidence/screenshots/spark_history_ui.png)
+
+![Tổng hợp kết quả chạy kiểm tra 5 task trên Docker](../../evidence/screenshots/cli_verification_summary.png)
 
 ---
 

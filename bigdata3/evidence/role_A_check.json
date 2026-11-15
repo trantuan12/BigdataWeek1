@@ -4,7 +4,7 @@
   "member_name": "Trần Anh Tuấn",
   "role": "A",
   "execution_mode": "AUTOMATED_LIVE_DELTA_READ",
-  "completed_at_utc": "2026-11-01T18:19:26.937991+00:00",
+  "completed_at_utc": "2026-11-14T22:43:01.160856+00:00",
   "code_sha256": "402d5aefc4261cccb1ac68a94f3fc8b42b8921ac0b191b69c12b4e68876f4cbe",
   "checks": [
     {
@@ -62,7 +62,7 @@
         "java": "17.0.21",
         "hadoop": "3.4.1",
         "spark_master": "spark://spark-master:7077",
-        "application_id": "app-20261101181855-0009",
+        "application_id": "app-20261114224230-0003",
         "timezone": "UTC",
         "aqe": "true",
         "shuffle_partitions": "8",

@@ -117,6 +117,13 @@ Biên bản [`release_review.json`](../../evidence/release_review.json) ghi ngư
 - [`role_E_catalog_check.json`](../../evidence/role_E_catalog_check.json), [`role_E_lineage_check.json`](../../evidence/role_E_lineage_check.json) — Đối chiếu metadata và lineage.
 - [`release_review.json`](../../evidence/release_review.json), [`role_E_review_lineage.jsonl`](../../evidence/role_E_review_lineage.jsonl) — Biên bản và sự kiện review thực.
 - [`runtime_role_E_check.json`](../../evidence/runtime_role_E_check.json), [`implementation_tests.json`](../../evidence/implementation_tests.json) — Runtime và bộ {{N_TESTS}} test.
+- [`release.log`](../../evidence/logs/release.log), [`check_role_E.log`](../../evidence/logs/check_role_E.log) — Log thực thi bước release candidate và review độc lập Role E.
+
+**Ảnh chụp minh họa thực tế (Tổng hợp kiểm tra & Lưu trữ MinIO S3A):**
+
+![Tổng hợp kết quả chạy kiểm tra 5 task trên Docker](../../evidence/screenshots/cli_verification_summary.png)
+
+![Các tầng bảng Bronze/Silver/Gold trên MinIO S3A phục vụ review snapshot](../../evidence/screenshots/minio_lakehouse_tables.png)
 
 ---
 

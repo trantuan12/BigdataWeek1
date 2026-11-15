@@ -18,7 +18,7 @@
 | Upstream Logical SHA-256 | `c50f8252bfb91890975d26b16fe1d2b32f0e283a58e46bd16260b4a3cca0bf0d` |
 | Release ID | `lab3-bd-g10-roleD-20261101` |
 | Cặp snapshot kiểm tra | Silver v1 / Gold v1; Gold lấy nguồn Silver v1 |
-| Run ID Review | `f7637837-296c-45b5-94cc-2aa9d27a3a5a` |
+| Run ID Review | `b2c11e2c-20c5-44e7-a8a9-a664e90b605e` |
 
 ---
 
@@ -188,7 +188,14 @@ Biên bản [`release_review.json`](../evidence/release_review.json) ghi ngườ
 - [`snapshot_binding.json`](../evidence/release_candidate/snapshot_binding.json), [`catalog.json`](../evidence/release_candidate/catalog.json), [`release_manifest.json`](../evidence/release_candidate/release_manifest.json) — Candidate và binding.
 - [`role_E_catalog_check.json`](../evidence/role_E_catalog_check.json), [`role_E_lineage_check.json`](../evidence/role_E_lineage_check.json) — Đối chiếu metadata và lineage.
 - [`release_review.json`](../evidence/release_review.json), [`role_E_review_lineage.jsonl`](../evidence/role_E_review_lineage.jsonl) — Biên bản và sự kiện review thực.
-- [`runtime_role_E_check.json`](../evidence/runtime_role_E_check.json), [`implementation_tests.json`](../evidence/implementation_tests.json) — Runtime và bộ 20 test.
+- [`runtime_role_E_check.json`](../evidence/runtime_role_E_check.json), [`implementation_tests.json`](../evidence/implementation_tests.json) — Runtime và bộ 29 test.
+- [`release.log`](../evidence/logs/release.log), [`check_role_E.log`](../evidence/logs/check_role_E.log) — Log thực thi bước release candidate và review độc lập Role E.
+
+**Ảnh chụp minh họa thực tế (Tổng hợp kiểm tra & Lưu trữ MinIO S3A):**
+
+![Tổng hợp kết quả chạy kiểm tra 5 task trên Docker](../evidence/screenshots/cli_verification_summary.png)
+
+![Các tầng bảng Bronze/Silver/Gold trên MinIO S3A phục vụ review snapshot](../evidence/screenshots/minio_lakehouse_tables.png)
 
 ---
 
@@ -210,7 +217,7 @@ Manifest cấp riêng được mount read-only vào container. So SHA-256 chứn
 3. **Danh tính logic:** Digest CSV và digest đọc từ Silver v0 phải cùng bằng `c50f8252bfb91890975d26b16fe1d2b32f0e283a58e46bd16260b4a3cca0bf0d`; candidate phải tiếp tục ghim danh tính đó.
 4. **Refusal demo:** Mixed version và self-review bị từ chối dù các field còn lại hợp lệ; số version và code hash của bản được nhận phải xác định được bằng chứng cụ thể.
 
-Dự đoán được ghi lúc `2026-11-01T18:19:29.263781+00:00`, trước khi thực hiện các assertion.
+Dự đoán được ghi lúc `2026-11-14T22:43:03.057856+00:00`, trước khi thực hiện các assertion.
 
 #### 2.3 Thực thi kiểm chứng độc lập
 
@@ -260,7 +267,7 @@ print('Self-review:', passed, reasons)
 | E_cross_A_actual_baseline | silver_initial_version=0; rows=9610; logical_sha256=c50f8252bfb91890975d26b16fe1d2b32f0e283a58e46bd16260b4a3cca0bf0d | PASS |
 
 
-Toàn bộ review hoàn tất lúc `2026-11-01T18:20:00.502954+00:00`, đạt **16/16 kiểm tra**. Silver/Gold latest version trước và sau không đổi; số thao tác ghi Delta của review là **0**. Kết quả chi tiết gồm byte/hash input, digest logic của handoff, digest của baseline thực và phép tính lại Gold.
+Toàn bộ review hoàn tất lúc `2026-11-14T22:43:35.728026+00:00`, đạt **16/16 kiểm tra**. Silver/Gold latest version trước và sau không đổi; số thao tác ghi Delta của review là **0**. Kết quả chi tiết gồm byte/hash input, digest logic của handoff, digest của baseline thực và phép tính lại Gold.
 
 #### 2.5 Kết luận kiểm tra chéo
 

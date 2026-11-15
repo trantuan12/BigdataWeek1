@@ -116,6 +116,13 @@ Vai trò của tôi ({{MEMBER_C_NAME}} — Thành viên C) là thiết kế và 
 - [`input_contract_tests.json`](../../evidence/input_contract_tests.json) — Bằng chứng 3 bài kiểm tra đột biến lô lỗi bị từ chối với 0 thao tác ghi Delta.
 - [`silver_baseline.jsonl`](../../evidence/silver_baseline.jsonl), [`silver_after_batch02.jsonl`](../../evidence/silver_after_batch02.jsonl), [`silver_replay.jsonl`](../../evidence/silver_replay.jsonl), [`silver_time_travel.jsonl`](../../evidence/silver_time_travel.jsonl) — Bốn bản xuất chính quy của Silver (`v0`, `v1`, `v2`, và `versionAsOf=0`).
 - [`gold_baseline.json`](../../evidence/gold_baseline.json), [`gold_after_batch02.json`](../../evidence/gold_after_batch02.json), [`live_table_verification.json`](../../evidence/live_table_verification.json) — Dữ liệu Gold trước/sau merge và lịch sử commit Delta thực tế.
+- [`incremental.log`](../../evidence/logs/incremental.log), [`verify_live.log`](../../evidence/logs/verify_live.log) — Log thực thi bước hợp nhất tăng cường (`merge_silver`), replay và kiểm tra bảng thực tế.
+
+**Ảnh chụp minh họa thực tế (Delta Lake Storage & Spark History):**
+
+![Các tầng bảng Bronze/Silver/Gold trên MinIO S3A](../../evidence/screenshots/minio_lakehouse_tables.png)
+
+![Spark History Server ghi nhận các lần thực thi pipeline](../../evidence/screenshots/spark_history_ui.png)
 
 ---
 

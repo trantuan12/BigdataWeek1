@@ -179,6 +179,13 @@ def merge_silver(spark, silver_path, winners_df):
 - [`input_contract_tests.json`](../evidence/input_contract_tests.json) — Bằng chứng 3 bài kiểm tra đột biến lô lỗi bị từ chối với 0 thao tác ghi Delta.
 - [`silver_baseline.jsonl`](../evidence/silver_baseline.jsonl), [`silver_after_batch02.jsonl`](../evidence/silver_after_batch02.jsonl), [`silver_replay.jsonl`](../evidence/silver_replay.jsonl), [`silver_time_travel.jsonl`](../evidence/silver_time_travel.jsonl) — Bốn bản xuất chính quy của Silver (`v0`, `v1`, `v2`, và `versionAsOf=0`).
 - [`gold_baseline.json`](../evidence/gold_baseline.json), [`gold_after_batch02.json`](../evidence/gold_after_batch02.json), [`live_table_verification.json`](../evidence/live_table_verification.json) — Dữ liệu Gold trước/sau merge và lịch sử commit Delta thực tế.
+- [`incremental.log`](../evidence/logs/incremental.log), [`verify_live.log`](../evidence/logs/verify_live.log) — Log thực thi bước hợp nhất tăng cường (`merge_silver`), replay và kiểm tra bảng thực tế.
+
+**Ảnh chụp minh họa thực tế (Delta Lake Storage & Spark History):**
+
+![Các tầng bảng Bronze/Silver/Gold trên MinIO S3A](../evidence/screenshots/minio_lakehouse_tables.png)
+
+![Spark History Server ghi nhận các lần thực thi pipeline](../evidence/screenshots/spark_history_ui.png)
 
 ---
 
@@ -198,7 +205,7 @@ Mục tiêu kiểm tra chéo của tôi (Role C) là xác minh độc lập rằ
 
 #### 2.2 Kịch bản và Dự đoán
 
-Trước khi chạy công cụ kiểm định tự động (ghi nhận lúc `2026-11-08T15:13:09.728014+00:00` tại [`evidence/role_C_prediction.json`](../evidence/role_C_prediction.json)), tôi lập dự đoán định lượng dựa trên kết quả của Task 3:
+Trước khi chạy công cụ kiểm định tự động (ghi nhận lúc `2026-11-14T22:39:20.381631+00:00` tại [`evidence/role_C_prediction.json`](../evidence/role_C_prediction.json)), tôi lập dự đoán định lượng dựa trên kết quả của Task 3:
 1. Trong Task 3, toàn bộ 100 khóa được `inserted` (`R010001`–`R010100`) đều thuộc ngày UTC `2026-02-06`, phân bổ đều cho 4 site (`zone-1`, `zone-2`, `zone-3`, `zone-4`), mỗi site đúng **25 quan sát** (trong đó mỗi site có 5 quan sát trễ `is_late = true`).
 2. Khi nhân bản với `benchmark_copies = 100` (`replica_id` từ `0` đến `99`) và nhóm theo `site` (không nhóm theo `replica_id`), mỗi site trong ngày `2026-02-06` bắt buộc phải có:
    - `n_observations = 25 × 100 = 2,500` (tổng 4 site = `10,000` dòng workload).
@@ -268,7 +275,7 @@ print('PASS C_CHECK_D: All 6 A/B runs match 100x operational Gold on 2026-02-06:
 | 6 | 3 | B | 0.859027120 | 47 | 1 | PASS |
 
 
-Toàn bộ quá trình kiểm tra hoàn tất lúc `2026-11-08T15:13:10.670842+00:00`, vượt qua **13/13 assertion** (và toàn bộ **20 unit/integration tests** trong `implementation_tests.json`):
+Toàn bộ quá trình kiểm tra hoàn tất lúc `2026-11-14T22:39:21.632010+00:00`, vượt qua **13/13 assertion** (và toàn bộ **29 unit/integration tests** trong `implementation_tests.json`):
 - Cả 6 lần chạy (`3` lần Layout A, `3` lần Layout B) đều trả về cùng một danh sách 4 dòng tổng hợp khớp 100% với giá trị suy dẫn độc lập từ Silver `v1` và Gold `v1`.
 - Trong [`plan_A.txt`](../evidence/plan_A.txt) và [`plan_B.txt`](../evidence/plan_B.txt), hai nhánh `HashAggregate` thực thi cùng một công thức: `count(1)`, `MakeDecimal(sum(UnscaledValue(temperature_c)),18,2)` và `sum(CASE WHEN is_late THEN 1 ELSE 0 END)` nhóm theo duy nhất khóa `site`.
 - Bảng Gold vận hành (`gold_after_batch02.json`) vẫn giữ nguyên **9,710 quan sát** trên 20 nhóm site/ngày, xác nhận 971,000 dòng nhân bản chỉ nằm trong đường dẫn riêng `benchmarks/...` và không làm ô nhiễm dữ liệu phát hành.

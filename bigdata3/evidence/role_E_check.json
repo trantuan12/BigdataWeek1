@@ -4,8 +4,8 @@
   "member_name": "Lê Toàn",
   "role": "E",
   "execution_mode": "AUTOMATED_LIVE_DELTA_READ",
-  "completed_at_utc": "2026-11-01T18:20:00.502954+00:00",
-  "run_id": "f7637837-296c-45b5-94cc-2aa9d27a3a5a",
+  "completed_at_utc": "2026-11-14T22:43:35.728026+00:00",
+  "run_id": "b2c11e2c-20c5-44e7-a8a9-a664e90b605e",
   "code_sha256": "03d92f0ea93fae6c6fa39ed0e002dacd884cb650c3895325f8f2409c7174d28d",
   "checks": [
     {
@@ -116,7 +116,7 @@
         "java": "17.0.21",
         "hadoop": "3.4.1",
         "spark_master": "spark://spark-master:7077",
-        "application_id": "app-20261101181934-0010",
+        "application_id": "app-20261114224308-0004",
         "timezone": "UTC",
         "aqe": "true",
         "shuffle_partitions": "8",

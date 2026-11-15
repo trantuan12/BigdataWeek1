@@ -112,6 +112,13 @@ Bảng tổng hợp kết quả kiểm tra Task 1:
 - [`evidence/role_A_source_trace.json`](../../evidence/role_A_source_trace.json) — Ba mẫu từ snapshot đã ghim về đúng nguồn/ordinal/hash.
 - [`snapshot_binding.json`](../../evidence/release_candidate/snapshot_binding.json) — Cặp phiên bản của candidate do E kiểm tra.
 - [`runtime_role_A_check.json`](../../evidence/runtime_role_A_check.json), [`role_A_worker_probe.json`](../../evidence/role_A_worker_probe.json) — Runtime và placement của lần đối chiếu bổ sung.
+- [`preflight.log`](../../evidence/logs/preflight.log), [`check_role_A.log`](../../evidence/logs/check_role_A.log) — Log thực thi bước Preflight và kiểm tra độc lập Role A.
+
+**Ảnh chụp minh họa thực tế (Spark Cluster & Kết quả chạy kiểm tra):**
+
+![Cụm Spark Master với 2 worker container ALIVE](../../evidence/screenshots/spark_master_ui.png)
+
+![Tổng hợp kết quả chạy kiểm tra 5 task trên Docker](../../evidence/screenshots/cli_verification_summary.png)
 
 ---
 

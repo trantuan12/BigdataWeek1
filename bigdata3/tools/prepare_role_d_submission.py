@@ -34,7 +34,7 @@ def main():
     output_root = (ROOT / config.get('submission_dir', 'submission')).resolve()
     if os.name == 'nt' and not str(output_root).startswith('\\\\?\\'):
         output_root = Path('\\\\?\\' + str(output_root))
-    destination = output_root / 'LAB3_24022277_LeNgocMinhCuong_RoleB'
+    destination = output_root / 'Nhom10'
     if destination.exists() or destination.with_suffix('.zip').exists():
         raise ValueError('FROZEN_SUBMISSION_ALREADY_EXISTS')
     reports.mkdir(parents=True, exist_ok=True)
@@ -418,7 +418,7 @@ Xem chi tiết bảng đóng góp chuẩn tại [contributions.csv](contribution
     inventory = [{'file': p.relative_to(destination).as_posix(), 'bytes': p.stat().st_size, 'sha256': sha256_file(p)}
                  for p in sorted(destination.rglob('*')) if p.is_file()]
     manifest_payload = {'created_at_utc': datetime.now(timezone.utc).isoformat(),
-        'member_id': role_b['member_id'], 'role': 'B', 'group_id': state['group_id'], 'run_label': state['run_label'],
+        'package_type': 'GROUP_SUBMISSION', 'group_name': 'Nhom10', 'group_id': state['group_id'], 'run_label': state['run_label'],
         'roles_with_individual_records': ['A', 'B', 'C', 'D', 'E'],
         'individual_members': [{'role': 'A', 'member_id': '24022484'},
                                {'role': 'B', 'member_id': role_b['member_id']},

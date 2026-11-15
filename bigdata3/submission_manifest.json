@@ -1,7 +1,7 @@
 {
-  "created_at_utc": "2026-11-15T04:04:54.376111+00:00",
-  "member_id": "24022277",
-  "role": "B",
+  "created_at_utc": "2026-11-15T04:27:15.247599+00:00",
+  "package_type": "GROUP_SUBMISSION",
+  "group_name": "Nhom10",
   "group_id": "bd-g10",
   "run_label": "roleD-20261101",
   "roles_with_individual_records": [
@@ -260,6 +260,11 @@
       "sha256": "74bdd086454c6a75410646e0c13f951c1b83552295636f1a2c8bb4dd4977f279"
     },
     {
+      "file": "evidence/code_versions/7b1235b209166680eb595db5e5b77e2bd3ee4b0a8fea6b8da3f1cd89fa3c351e.py",
+      "bytes": 55389,
+      "sha256": "7b1235b209166680eb595db5e5b77e2bd3ee4b0a8fea6b8da3f1cd89fa3c351e"
+    },
+    {
       "file": "evidence/code_versions/7b7209323d1a98bcbf55663770655a97927da0b422b1df7ef4a3cfb39867705a.py",
       "bytes": 7072,
       "sha256": "7b7209323d1a98bcbf55663770655a97927da0b422b1df7ef4a3cfb39867705a"
@@ -382,7 +387,7 @@
     {
       "file": "evidence/generating_code_manifest.json",
       "bytes": 3254,
-      "sha256": "973653acab78b497f52c9f3eba9db6280087a861f3ee6599791ca7b33034636d"
+      "sha256": "bacf1df6cbed7ec96366aecc5987f81cae374047c2cd8c39223c245514be293e"
     },
     {
       "file": "evidence/gold_after_batch02.json",
@@ -1576,8 +1581,8 @@
     },
     {
       "file": "tools/prepare_role_d_submission.py",
-      "bytes": 55405,
-      "sha256": "9220186f82a42af48afc8dcf7eef2bbebf1b0879f7d766ac6f52c62973fa8db1"
+      "bytes": 55389,
+      "sha256": "7b1235b209166680eb595db5e5b77e2bd3ee4b0a8fea6b8da3f1cd89fa3c351e"
     },
     {
       "file": "tools/publish_local_demo.py",

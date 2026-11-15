@@ -58,7 +58,7 @@
     },
     {
       "file": "tools/prepare_role_d_submission.py",
-      "sha256": "9220186f82a42af48afc8dcf7eef2bbebf1b0879f7d766ac6f52c62973fa8db1"
+      "sha256": "7b1235b209166680eb595db5e5b77e2bd3ee4b0a8fea6b8da3f1cd89fa3c351e"
     },
     {
       "file": "tools/publish_local_demo.py",

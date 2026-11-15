@@ -2,8 +2,8 @@
   "status": "TECHNICAL_CANDIDATE_REVIEW_PASSED",
   "release_id": "lab3-bd-g10-roleD-20261101",
   "assigned_reviewer": "24022466 - Lê Toàn",
-  "review_run_id": "b2c11e2c-20c5-44e7-a8a9-a664e90b605e",
-  "review_completed_at_utc": "2026-11-14T22:43:35.721450+00:00",
+  "review_run_id": "56f42e15-4c21-4d7b-9466-ecb40034b2b7",
+  "review_completed_at_utc": "2026-11-15T07:25:37.824399+00:00",
   "snapshot_binding": {
     "handoff_logical_sha256": "c50f8252bfb91890975d26b16fe1d2b32f0e283a58e46bd16260b4a3cca0bf0d",
     "code_sha256": "739d95ff27e0e85e8549b46d4b66d2c0f790bfab6873aa62dea490fa3f2b19e1",

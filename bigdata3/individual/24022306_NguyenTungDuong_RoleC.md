@@ -337,3 +337,5 @@ Mỗi bảng Delta ghi commit riêng vào `_delta_log` của bảng đó. Nếu 
 
 **Trả lời:**  
 Giao diện S3 API cơ bản (`GET`, `PUT`, `LIST`, `DELETE` object) chỉ đảm bảo khả năng lưu trữ đối tượng, nhưng Delta Lake đòi hỏi các cam kết ngữ nghĩa chặt chẽ hơn nhiều ở tầng nhật ký giao dịch (`_delta_log`): tính nguyên tử khi tạo tệp log mới (atomic `put-if-absent` hoặc cơ chế khóa/đồng thuận tương đương của `LogStore`), tính nhất quán đọc-sau-khi-ghi (read-after-write consistency) và liệt kê thư mục nhất quán để các reader/writer nhìn thấy đúng chuỗi phiên bản `000000...json`. Một backend tương thích S3 API nhưng thiếu kiểm soát ghi nguyên tử có thể làm hỏng trạng thái bảng nếu có nhiều driver ghi đồng thời. Do đó, trong cấu hình S3 chuẩn của bài lab, mọi bước ghi (`bootstrap`, `incremental`, `benchmark`, `release`) bắt buộc phải thực thi tuần tự theo mô hình **single writer** (một Spark driver ghi tại một thời điểm) và phải được kiểm nghiệm thực tế bằng các phép thử schema enforcement, `MERGE`, replay và `versionAsOf`.
+
+Có sử dụng AI hỗ trợ rà soát và chỉnh sửa phần C.

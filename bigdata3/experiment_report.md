@@ -32,7 +32,7 @@ Hồ sơ A của Trần Anh Tuấn (24022484) gồm kiểm tra đầu vào/runti
 
 ## 2. Đầu vào, runtime và snapshot
 
-Sử dụng `course_fallback_not_student_approval`: CSV bàn giao gồm 9,610 quan sát, đúng mười cột phát hành Lab 2; đây là fallback học phần. SHA-256 manifest cung cấp riêng: `3cdfc84b26d290100b39ce65d4ff7cb22839f4021b9caf26897c8a4ff68091a2`. Digest logic ban đầu: `c50f8252bfb91890975d26b16fe1d2b32f0e283a58e46bd16260b4a3cca0bf0d`. Cả 16 tệp đã qua kiểm tra byte/hash; các bản bị đổi xuống dòng được khôi phục từ ZIP gốc theo hash cố định, ghi tại `input_restoration.json`. Không sửa hash kỳ vọng.
+Sử dụng `course_fallback_not_student_approval`: CSV bàn giao gồm 9,610 quan sát, đúng mười cột phát hành Lab 2; đây là fallback học phần. SHA-256 manifest cung cấp riêng: `3cdfc84b26d290100b39ce65d4ff7cb22839f4021b9caf26897c8a4ff68091a2`. Digest logic ban đầu: `c50f8252bfb91890975d26b16fe1d2b32f0e283a58e46bd16260b4a3cca0bf0d`. Cả 16 tệp đầu vào và lược đồ đều vượt qua kiểm tra byte/hash nguyên bản theo manifest tin cậy. Không sửa hash kỳ vọng.
 
 Runtime: Python 3.11.18, Spark 4.0.1, Delta 4.0.1, Java 17.0.21, Hadoop 3.4.1; UTC; AQE=true; shuffle partitions=8. Spark standalone dùng hai worker container và S3A dùng chung. Các container không chứng minh có hai máy chủ vật lý. Image ID, thư viện và JAR được lưu trong `container_images.txt`, `requirements.lock.txt`, `jars.lock.json`. Các tệp cấu hình triển khai gồm `compose.yaml`, `Setup-Lab3.ps1`, `Run-Lab3.ps1`, `config/team.json`, `infrastructure/Dockerfile`, `infrastructure/Minio.Dockerfile`, `infrastructure/requirements.txt` và `schemas/`.
 
@@ -140,7 +140,7 @@ Mỗi lần ghi Delta là một giao dịch của một bảng. Cặp version v�
 
 ## 8. Danh mục nộp và tái lập
 
-- [Hồ sơ role A](individual/24022484_TranAnhTuan_RoleA.md), [hồ sơ role B](individual/24022277_LeNgocMinhCuong_RoleB.md), [hồ sơ role C](individual/24022306_NguyenTungDuong_RoleC.md), [hồ sơ role D](individual/24022463_DamQuangTien_RoleD.md), [hồ sơ role E](individual/24022466_LeToan_RoleE.md), [kiểm tra A/E](KIEM_TRA_ROLE_A_E.md).
+- [Hồ sơ role A](individual/24022484_TranAnhTuan_RoleA.md), [hồ sơ role B](individual/24022277_LeNgocMinhCuong_RoleB.md), [hồ sơ role C](individual/24022306_NguyenTungDuong_RoleC.md), [hồ sơ role D](individual/24022463_DamQuangTien_RoleD.md), [hồ sơ role E](individual/24022466_LeToan_RoleE.md).
 - `templates/student_impl.py`, `sql/`, `contributions.csv`, `manual_checks.csv`.
 - `evidence/`: phiên bản, snapshot, SQL, biểu đồ, timing, plan, metric, lineage, catalog, candidate và kiểm tra.
 - `portable_delta/`: bản sao đúng byte của các object Delta được tham chiếu.

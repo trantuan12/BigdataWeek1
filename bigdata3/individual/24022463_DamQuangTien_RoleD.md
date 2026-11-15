@@ -212,7 +212,7 @@ Phần kiểm tra của Role D tính lại bằng Decimal từ các bản ghi Si
 2. **Ngày 2026-02-02:** Tử số phải là **57283.50**, mẫu số **2489**; mean có trọng số là **23.014665°C**, khác mean-of-means **23.016459°C**. Count theo site: `zone-1=625`, `zone-2=625`, `zone-3=620`, `zone-4=619`.
 3. **Tính nhất quán nguồn:** Q2 phải ghi Gold v1, source Silver v1; các replica benchmark không làm count vận hành tăng thành 971.000.
 
-Dự đoán được ghi trước khi kiểm tra tại thời điểm `2026-11-14T22:43:37.558258+00:00` trong `role_D_prediction.json`.
+Dự đoán được ghi trước khi kiểm tra tại thời điểm `2026-11-15T07:24:58.502355+00:00` trong `role_D_prediction.json`.
 
 #### 2.3 Thực thi kiểm chứng độc lập
 
@@ -264,7 +264,7 @@ print('Numerator:', numerator, 'Denominator:', denominator, 'Weighted mean:', we
 | 2026-02-06 | 2145.00 | 100 | 21.450000 | 21.450000 |
 
 
-Kết quả kiểm tra hoàn tất lúc `2026-11-14T22:43:37.682430+00:00`: **10/10 assertion đạt**. Chi tiết giá trị quan sát nằm trong `role_D_check.json`. Chương trình đọc các bằng chứng, không ghi bảng Delta và không chạy lại sáu phép đo.
+Kết quả kiểm tra hoàn tất lúc `2026-11-15T07:24:58.615896+00:00`: **10/10 assertion đạt**. Chi tiết giá trị quan sát nằm trong `role_D_check.json`. Chương trình đọc các bằng chứng, không ghi bảng Delta và không chạy lại sáu phép đo.
 
 Với ngày 02-02, các site có 625, 625, 620 và 619 quan sát nên phải có trọng số khác nhau khi rollup. Ngày 05-02 cũng có count site khác nhau, cho thấy chênh lệch không chỉ xuất hiện ở một ví dụ. Ngày có count site bằng nhau có thể cho hai mean trùng nhau; điều đó không làm phép AVG các mean trở thành công thức tổng quát đúng.
 
@@ -310,3 +310,5 @@ Bronze, Silver và Gold có các Delta commit riêng. Manifest liên kết phiê
 
 **Trả lời:**  
 Các lệnh object API thành công chưa kiểm tra được yêu cầu commit, visibility và LogStore mà Delta đang sử dụng. Cần kiểm tra backend với cấu hình writer thực tế. Lượt này có schema rejection, MERGE, replay và time travel trên backend thực theo chế độ một driver ghi tại một thời điểm. Kết quả benchmark chỉ mô tả cấu hình đã kiểm tra, không xác nhận backend S3 bất kỳ hoặc chế độ nhiều driver ghi đồng thời.
+
+Có sử dụng AI hỗ trợ rà soát và chỉnh sửa phần D.

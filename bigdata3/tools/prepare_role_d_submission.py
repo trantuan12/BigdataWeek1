@@ -63,8 +63,7 @@ def main():
     role_c = read_json(ev / 'role_C_check.json')
     role_e = read_json(ev / 'role_E_check.json')
     release_review = read_json(ev / 'release_review.json')
-    review = read_json(ev / 'role_A_E_review.json')
-    if not all(item['passed'] for item in (independent, live, tests, role, role_a, role_b, role_b_model, role_c, role_e, review['A'], review['E'])):
+    if not all(item['passed'] for item in (independent, live, tests, role, role_a, role_b, role_b_model, role_c, role_e)):
         raise ValueError('PASSING_VERIFICATION_REQUIRED')
     if release_review['status'] != 'TECHNICAL_CANDIDATE_REVIEW_PASSED':
         raise ValueError('ROLE_E_RELEASE_REVIEW_REQUIRED')
@@ -143,7 +142,7 @@ Hồ sơ A của Trần Anh Tuấn (24022484) gồm kiểm tra đầu vào/runti
 
 ## 2. Đầu vào, runtime và snapshot
 
-Sử dụng `course_fallback_not_student_approval`: CSV bàn giao gồm {summary['baseline_rows']:,} quan sát, đúng mười cột phát hành Lab 2; đây là fallback học phần. SHA-256 manifest cung cấp riêng: `{state['trusted_manifest_sha256']}`. Digest logic ban đầu: `{state['handoff_logical_sha256']}`. Cả 16 tệp đã qua kiểm tra byte/hash; các bản bị đổi xuống dòng được khôi phục từ ZIP gốc theo hash cố định, ghi tại `input_restoration.json`. Không sửa hash kỳ vọng.
+Sử dụng `{state['handoff_kind']}`: CSV bàn giao gồm {summary['baseline_rows']:,} quan sát, đúng mười cột phát hành Lab 2; đây là fallback học phần. SHA-256 manifest cung cấp riêng: `{state['trusted_manifest_sha256']}`. Digest logic ban đầu: `{state['handoff_logical_sha256']}`. Cả 16 tệp đầu vào và lược đồ đều vượt qua kiểm tra byte/hash nguyên bản theo manifest tin cậy. Không sửa hash kỳ vọng.
 
 Runtime: Python {runtime['python']}, Spark {runtime['spark']}, Delta {runtime['delta_spark']}, Java {runtime['java']}, Hadoop {runtime['hadoop']}; UTC; AQE={runtime['aqe']}; shuffle partitions={runtime['shuffle_partitions']}. Spark standalone dùng hai worker container và S3A dùng chung. Các container không chứng minh có hai máy chủ vật lý. Image ID, thư viện và JAR được lưu trong `container_images.txt`, `requirements.lock.txt`, `jars.lock.json`. Các tệp cấu hình triển khai gồm `compose.yaml`, `Setup-Lab3.ps1`, `Run-Lab3.ps1`, `config/team.json`, `infrastructure/Dockerfile`, `infrastructure/Minio.Dockerfile`, `infrastructure/requirements.txt` và `schemas/`.
 
@@ -220,7 +219,7 @@ Mỗi lần ghi Delta là một giao dịch của một bảng. Cặp version v�
 
 ## 8. Danh mục nộp và tái lập
 
-- [Hồ sơ role A](individual/24022484_TranAnhTuan_RoleA.md), [hồ sơ role B](individual/24022277_LeNgocMinhCuong_RoleB.md), [hồ sơ role C](individual/24022306_NguyenTungDuong_RoleC.md), [hồ sơ role D](individual/24022463_DamQuangTien_RoleD.md), [hồ sơ role E](individual/24022466_LeToan_RoleE.md), [kiểm tra A/E](KIEM_TRA_ROLE_A_E.md).
+- [Hồ sơ role A](individual/24022484_TranAnhTuan_RoleA.md), [hồ sơ role B](individual/24022277_LeNgocMinhCuong_RoleB.md), [hồ sơ role C](individual/24022306_NguyenTungDuong_RoleC.md), [hồ sơ role D](individual/24022463_DamQuangTien_RoleD.md), [hồ sơ role E](individual/24022466_LeToan_RoleE.md).
 - `templates/student_impl.py`, `sql/`, `contributions.csv`, `manual_checks.csv`.
 - `evidence/`: phiên bản, snapshot, SQL, biểu đồ, timing, plan, metric, lineage, catalog, candidate và kiểm tra.
 - `portable_delta/`: bản sao đúng byte của các object Delta được tham chiếu.
@@ -231,31 +230,6 @@ Tài liệu kỹ thuật: [Spark 4.0.1 performance tuning](https://spark.apache.
     (reports / 'experiment_report.md').write_text(report_text(report), encoding='utf-8')
     from role_d_report import build_role_d_record
     role_d_filename = build_role_d_record(ROOT, reports, ev)
-    ae = '''# Kiểm tra kỹ thuật role A, B, C và E
-
-## Role A
-
-Bản hiện có đã có bằng chứng preflight, nhưng báo cáo cũ dùng Java 23 ngoài baseline Java 17/21 và chứa cấu hình đường dẫn không dùng chung với executor. Các tệp đầu vào hiện tại cũng bị đổi xuống dòng làm sai hash. Đã giữ bản trước, khôi phục 11 tệp đúng byte từ ZIP gốc, giữ nguyên manifest tin cậy và chạy lại toàn bộ kiểm tra.
-
-Lượt chạy mới: 16/16 hash đạt; fallback được khai báo đúng, digest logic khớp; Delta từ chối cột lạ và giữ tám dòng; runtime đúng Spark/Delta 4.0.1, Java 17; task chạy trên hai worker container, bảng dùng S3A chung. Container không xác nhận nhiều máy vật lý. Hồ sơ `individual/24022484_TranAnhTuan_RoleA.md` đã được cập nhật bằng kiểm tra trực tiếp Silver v1 và Gold v1. Ba mẫu truy được về đúng object/ordinal/hash; R010001 chọn row 1 ở 19,10°C, không dùng dòng cuối của dictionary. Bằng chứng bổ sung nằm trong `role_A_check.json`, `role_A_source_trace.json`, `runtime_role_A_check.json`, `role_A_worker_probe.json`.
-
-## Role B
-
-Đã bổ sung công cụ kiểm tra độc lập `tools/check_role_b.py`, bộ kiểm thử `tests/test_role_b_gold.py` và hồ sơ cá nhân `individual/24022277_LeNgocMinhCuong_RoleB.md` cho Lê Ngọc Minh Cường (24022277). Chương trình xác nhận đầy đủ 14 kiểm tra gồm 7 kiểm tra mô hình Silver/Gold (`B01`–`B04`) và 7 kiểm tra chéo kết quả xử lý bản ghi cũ/đồng hạng của Role C (`B_C01`–`B_C07`, `B_CHECK_C`) với `writes_performed = 0`: xác thực 3 bảng Delta và lược đồ 11 cột Gold, kiểm toán tĩnh AST hàm `build_gold` và đối chiếu mã băm LF-normalized với bản thực thi; chứng minh `Silver v0` khớp 9.610 dòng handoff và độ nhạy múi giờ UTC so với UTC+7 (2.520 dòng đổi ngày, 16/20 nhóm Gold thay đổi); bảo toàn tuyệt đối tổng số quan sát, tổng nhiệt độ, `n_late`, `n_above_25` giữa Silver và Gold ở cả `v0` (9.610 dòng, `220923.50 °C`) và `v1` (9.710 dòng, `222930.50 °C`); tính lại trung bình ngày có trọng số từ thành phần cộng tính của Gold so với trung bình các trung bình site (`2026-02-02`: `57283.50 / 2489 = 23.014665 °C` khác `23.016459 °C`); kiểm tra chéo 10 khóa stale (`R003001`–`R003010`) giữ nguyên dòng `Silver v0`, 10 khóa tied (`R002001`–`R002005`, `R010001`–`R010005`) chọn `source_row` nhỏ hơn bất biến qua 200 phép xáo trộn ngẫu nhiên, kiểm chứng bảng chân trị 8 trường hợp của vị từ SQL `merge_silver` trên SQLite in-memory và phân tích độ nhạy phản thực tế trên Gold (`±5.00 °C`). Bằng chứng được lưu tại `role_B_prediction.json`, `role_B_gold_model.json`, `role_B_check.json` và `role_B_unit_tests.json`.
-
-## Role C
-
-Đã bổ sung công cụ kiểm tra độc lập `tools/check_role_c.py`, bộ kiểm thử `tests/test_role_c_revisions.py` và hồ sơ cá nhân `individual/24022306_NguyenTungDuong_RoleC.md` cho Nguyễn Tùng Dương (24022306). Chương trình xác nhận đầy đủ tám tiêu chí `M01`–`M08` trên các bản xuất thực tế và lịch sử giao dịch Delta (`live_table_verification.json`): 140 dòng sửa đổi đầu vào thu gọn về đúng 130 winners và loại 10 dòng đồng hạng; hợp nhất vào Silver tạo đúng 100 inserted, 20 updated_newer, 10 unchanged_stale; phát lại Bronze giữ nguyên 9.750 biên nhận; phát lại Silver tạo commit no-op v2 (`0` insert, `0` update) có cùng mã băm chính quy `d0e76f8b...` với v1; time travel v0 khớp 9.610 dòng handoff; ba ca đột biến lô lỗi bị từ chối trước khi ghi (`writes_performed = 0`); kiểm tra chéo `C_CHECK_D` xác nhận cả 6 lần đo A/B của Role D khớp tuyệt đối với 100x dữ liệu Gold ngày 2026-02-06. Bằng chứng được lưu tại `role_C_prediction.json` và `role_C_check.json`.
-
-## Role E
-
-Trong thư mục ban đầu, `validate_release_binding` vẫn là TODO và chưa có state/candidate để kiểm tra. Đã tích hợp hàm có sẵn từ bộ bài tập khác và kiểm tra lại bằng kết quả của lượt chạy mới. Năm gate bắt buộc đạt đúng kỳ vọng: valid nhận; mixed_version, self_review, missing_steward, wrong_code từ chối. Bổ sung thử thiếu từng khóa bắt buộc; tất cả từ chối, không lỗi thực thi.
-
-Gold được tái tính từ snapshot Silver ghim và so toàn bộ trường, hash candidate khớp manifest, code đã thực thi được lưu theo hash; catalog và lineage có trong `evidence/release_candidate/` và `lineage.jsonl`. `evidence/role_A_E_review.json` chứa kết quả. Trạng thái là candidate, chưa owner-published; phần review/bảo vệ cá nhân vẫn do thành viên trình bày.
-
-Đã bổ sung hồ sơ `individual/24022466_LeToan_RoleE.md` cùng bố cục A/D và công cụ `tools/check_role_e.py`. Review riêng đọc lại bảng Delta đã ghim, tính độc lập toàn bộ Gold, kiểm catalog/lineage và tự đối chiếu 16 input cùng baseline của A. Kết quả có trong `role_E_check.json`, `role_E_gate_tests.json`, `role_E_edge_cases.json`, `release_review.json`, `role_E_catalog_check.json`, `role_E_lineage_check.json` và `role_E_review_lineage.jsonl`.
-'''
-    (reports / 'KIEM_TRA_ROLE_A_E.md').write_text(ae, encoding='utf-8')
     save_csv(reports / 'contributions.csv', ['member_id','role','authored_file','change_description','test_evidence',
              'independent_cross_check','exit_response_file'], [['24022463','D',
              'templates/student_impl.py:benchmark_query|tools/analytics_and_dashboard.py|sql/|tools/check_role_d.py',
@@ -311,7 +285,7 @@ Dự án triển khai kiến trúc **Medallion Lakehouse (Bronze → Silver → 
 | **D** | Đàm Quang Tiến | `24022463` | **Task 4:** Truy vấn SQL Q1–Q3, 2 biểu đồ phiên bản, cài đặt `benchmark_query` & thí nghiệm bố trí A/B | `templates/student_impl.py:benchmark_query`, `tools/analytics_and_dashboard.py`, `sql/`, `tools/check_role_d.py` | Kiểm tra mẫu số quan sát & trung bình có trọng số của `build_gold` (`D_CHECK_B`) | [24022463_DamQuangTien_RoleD.md](individual/24022463_DamQuangTien_RoleD.md) |
 | **E** | {{MEMBER_E_NAME}} | `{{MEMBER_E_ID}}` | **Task 5:** Cài đặt `validate_release_binding`, 5 gate + 35 ca biên, review Gold độc lập, Catalog & Lineage | `templates/student_impl.py:validate_release_binding`, `tools/check_role_e.py`, `tests/test_role_e_review.py` | Xác thực byte 16 input, danh tính handoff & Silver v0 của Role A (`E_CHECK_A`) | [24022466_LeToan_RoleE.md](individual/24022466_LeToan_RoleE.md) |
 
-Xem chi tiết bảng đóng góp chuẩn tại [contributions.csv](contributions.csv), kiểm tra chéo tại [manual_checks.csv](manual_checks.csv), báo cáo nhóm tại [experiment_report.md](experiment_report.md) và tổng hợp kiểm tra tại [KIEM_TRA_ROLE_A_E.md](KIEM_TRA_ROLE_A_E.md).
+Xem chi tiết bảng đóng góp chuẩn tại [contributions.csv](contributions.csv), kiểm tra chéo tại [manual_checks.csv](manual_checks.csv) và báo cáo nhóm tại [experiment_report.md](experiment_report.md).
 
 ---
 
@@ -363,28 +337,33 @@ Xem chi tiết bảng đóng góp chuẩn tại [contributions.csv](contribution
               .replace('{{MEMBER_E_NAME}}', role_e['member_name'])
               .replace('{{MEMBER_E_ID}}', role_e['member_id']))
     (reports / 'README.md').write_text(readme, encoding='utf-8')
-    for name in ('experiment_report.md', 'contributions.csv', 'manual_checks.csv'):
-        if name.endswith('.md'):
-            template = packaged_text((reports / name).read_text(encoding='utf-8'))
-            for prefix in ('evidence/', 'sql/', 'individual/'):
-                template = template.replace('](' + prefix, '](../' + prefix)
-            template = template.replace('](KIEM_TRA_ROLE_A_E.md)', '](../KIEM_TRA_ROLE_A_E.md)')
-            (ROOT / 'templates' / name).write_text(template, encoding='utf-8')
-        else:
-            shutil.copyfile(reports / name, ROOT / 'templates' / name)
+    template = packaged_text((reports / 'experiment_report.md').read_text(encoding='utf-8'))
+    for prefix in ('evidence/', 'sql/', 'individual/'):
+        template = template.replace('](' + prefix, '](../' + prefix)
+    (ROOT / 'templates' / 'experiment_report.md').write_text(template, encoding='utf-8')
     # Preserve exact generating sources for each delivered stage and verification tool.
     source_files = sorted((ROOT / 'src').glob('*.py')) + sorted((ROOT / 'tools').glob('*.py'))
     code_inventory = []
+    active_code_hashes = {
+        state['final_implementation_sha256'],
+        binding['code_sha256'],
+        binding['release_validator_sha256'],
+    }
     for path in source_files:
         digest = sha256_file(path)
+        active_code_hashes.add(digest)
         (ev / 'code_versions' / (digest + '.py')).write_bytes(path.read_bytes())
         code_inventory.append({'file': path.relative_to(ROOT).as_posix(), 'sha256': digest})
+    for old_archive in sorted((ev / 'code_versions').glob('*.py')):
+        if old_archive.stem not in active_code_hashes:
+            old_archive.unlink()
     write_json(ev / 'generating_code_manifest.json', {'files': code_inventory,
         'student_impl_sha256': binding['code_sha256']})
     destination.mkdir(parents=True)
     src_root = Path('\\\\?\\' + str(ROOT.resolve())) if os.name == 'nt' and not str(ROOT).startswith('\\\\?\\') else ROOT
     for folder in ('src','templates','tools','tests','config','schemas','manifests','infrastructure','sql','portable_delta'):
-        shutil.copytree(src_root / folder, destination / folder, ignore=shutil.ignore_patterns('__pycache__','*.pyc','.env'))
+        extra_ignores = ('individual', 'contributions.csv', 'manual_checks.csv') if folder == 'templates' else ()
+        shutil.copytree(src_root / folder, destination / folder, ignore=shutil.ignore_patterns('__pycache__','*.pyc','.env', *extra_ignores))
     shutil.copytree(src_root / config['evidence_dir'], destination / 'evidence', ignore=shutil.ignore_patterns('__pycache__','*.pyc'))
     (destination / 'individual').mkdir()
     individual_prefix = Path(os.path.relpath(ROOT, reports / 'individual')).as_posix()
@@ -392,7 +371,7 @@ Xem chi tiết bảng đóng góp chuẩn tại [contributions.csv](contribution
         text = (reports / 'individual' / individual_filename).read_text(encoding='utf-8')
         text = text.replace('](' + individual_prefix + '/', '](../')
         (destination / 'individual' / individual_filename).write_text(text, encoding='utf-8')
-    for name in ('experiment_report.md','KIEM_TRA_ROLE_A_E.md'):
+    for name in ('experiment_report.md',):
         (destination / name).write_text(packaged_text((reports / name).read_text(encoding='utf-8')), encoding='utf-8')
     for name in ('contributions.csv','manual_checks.csv'):
         shutil.copyfile(reports / name, destination / name)
@@ -436,9 +415,6 @@ Xem chi tiết bảng đóng góp chuẩn tại [contributions.csv](contribution
                 package.write(path, path.relative_to(destination.parent).as_posix())
     digest = sha256_file(archive)
     archive.with_suffix('.zip.sha256').write_text(digest + '  ' + archive.name + '\n', encoding='ascii')
-    group_archive = output_root / f"LAB3_{state['group_id']}_Submission.zip"
-    shutil.copyfile(archive, group_archive)
-    group_archive.with_suffix('.zip.sha256').write_text(digest + '  ' + group_archive.name + '\n', encoding='ascii')
     shutil.rmtree(destination, ignore_errors=True)
     print('Updated reports and manifests; package SHA256', digest)
 

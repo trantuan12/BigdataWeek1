@@ -42,11 +42,11 @@
     },
     {
       "file": "tools/check_role_d.py",
-      "sha256": "ab9cde134ab74eab81c0b9a5b8dd198a40cf84241b7c8720e7e3e78e3a020d01"
+      "sha256": "a7e20d8aeb14c99b9b36ba892a75849ceb558b39cf510dd101a1b269849473e3"
     },
     {
       "file": "tools/check_role_e.py",
-      "sha256": "03d92f0ea93fae6c6fa39ed0e002dacd884cb650c3895325f8f2409c7174d28d"
+      "sha256": "ac68c9f32508e344b3d46196cbc5ee034d48a86c92522b82a53382509f008fcd"
     },
     {
       "file": "tools/consumer_check.py",
@@ -58,7 +58,7 @@
     },
     {
       "file": "tools/prepare_role_d_submission.py",
-      "sha256": "7b1235b209166680eb595db5e5b77e2bd3ee4b0a8fea6b8da3f1cd89fa3c351e"
+      "sha256": "247eff68a4f4d8d951cf4d5b290305e64146884cba0c53bfd23dc792d07115f5"
     },
     {
       "file": "tools/publish_local_demo.py",
@@ -74,7 +74,7 @@
     },
     {
       "file": "tools/role_c_report.py",
-      "sha256": "0ff2df46f2b2425df2539dde9973a537d2dc51c3ccd3842a2f368848ebebf769"
+      "sha256": "5d08874fdaf6e1c546fd8d2f4c5d6c3efa7f5c1639cfb599fdc930e9021bb92c"
     },
     {
       "file": "tools/role_d_report.py",

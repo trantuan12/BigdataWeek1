@@ -77,25 +77,44 @@ Vai trò của tôi ({{MEMBER_B_NAME}} — Thành viên B) là phụ trách mô 
 
 {{GOLD_V1_TABLE}}
 
-#### 4. Giải thích `B04` & Phần trình bày 2 phút của Role B: Trung bình ngày có trọng số quan sát vs. Trung bình cộng các trung bình site
+#### 4. Trung bình ngày có trọng số quan sát so với trung bình cộng các trung bình site (`B04`)
 
-- **Cơ sở toán học (`B04`):** Giả sử trong một ngày cố định $d$, có $K = 4$ site với số lượng quan sát lần lượt là $n_1, n_2, \dots, n_K$ và tổng nhiệt độ tương ứng là $S_1, S_2, \dots, S_K$. Trung bình nhiệt độ của từng site là $\bar{T}_k = \frac{S_k}{n_k}$.
-  - **Trung bình ngày có trọng số quan sát (Observation-weighted daily mean):** Mỗi phép đo vật lý có trọng số đóng góp ngang nhau ($1/N$ với $N = \sum_{k=1}^K n_k$), nên trung bình thực sự của toàn bộ các quan sát trong ngày là:
-    $$\bar{T}_{\text{weighted}}(d) = \frac{\sum_{k=1}^K S_k}{\sum_{k=1}^K n_k} = \sum_{k=1}^K \left(\frac{n_k}{N}\right) \bar{T}_k$$
-  - **Trung bình không trọng số của các trung bình site (Unweighted/naive mean of site means):** Gán cho mỗi site cùng một trọng số cố định $1/K = 1/4$ bất kể site đó có nhiều hay ít quan sát:
-    $$\bar{T}_{\text{naive}}(d) = \frac{1}{K} \sum_{k=1}^K \bar{T}_k = \frac{1}{K} \sum_{k=1}^K \frac{S_k}{n_k}$$
-  - **Điều kiện bằng nhau và lệch nhau:** Hai công thức chỉ luôn bằng nhau khi mọi site có cùng số lượng quan sát ($n_1 = n_2 = \dots = n_K = \frac{N}{K}$, khi đó $\frac{n_k}{N} = \frac{1}{K}$). Khi kích thước mẫu $n_k$ giữa các site không đều nhau, $\bar{T}_{\text{naive}}$ sẽ phóng đại ảnh hưởng của các site có ít quan sát và làm giảm ảnh hưởng của các site có nhiều quan sát. Tương tự, khi cuộn dữ liệu trên toàn kỳ 5 ngày (20 nhóm site/ngày), trung bình của 20 giá trị `mean_temperature_c` (`22.677356 °C`) bị kéo lệch mạnh về phía ngày `2026-02-06` (vốn chỉ có 25 quan sát/site ở nhiệt độ thấp `21.30`–`21.60 °C`), trong khi trung bình có trọng số thực sự của cả 9,710 quan sát là `222930.50 / 9710 = 22.958857 °C`.
-- **Đối chiếu định lượng từng ngày từ các thành phần `sum_temperature_c` và `n_observations` của `Gold v1` (`B04_weighted_vs_naive_from_gold_components`):**
+**Cơ sở toán học (`B04`):** Giả sử trong một ngày cố định $d$, có $K = 4$ site với số lượng quan sát lần lượt là $n_1, n_2, \dots, n_K$ và tổng nhiệt độ tương ứng là $S_1, S_2, \dots, S_K$. Trung bình nhiệt độ của từng site là $\bar{T}_k = \frac{S_k}{n_k}$.
+
+- **Trung bình ngày có trọng số quan sát (Observation-weighted daily mean):** Mỗi phép đo vật lý có trọng số đóng góp ngang nhau ($1/N$ với $N = \sum_{k=1}^K n_k$), nên trung bình thực sự của toàn bộ các quan sát trong ngày là:
+
+$$
+\bar{T}_{\text{weighted}}(d) = \frac{\sum_{k=1}^K S_k}{\sum_{k=1}^K n_k} = \sum_{k=1}^K \left(\frac{n_k}{N}\right) \bar{T}_k
+$$
+
+- **Trung bình không trọng số của các trung bình site (Unweighted/naive mean of site means):** Gán cho mỗi site cùng một trọng số cố định $1/K = 1/4$ bất kể site đó có nhiều hay ít quan sát:
+
+$$
+\bar{T}_{\text{naive}}(d) = \frac{1}{K} \sum_{k=1}^K \bar{T}_k = \frac{1}{K} \sum_{k=1}^K \frac{S_k}{n_k}
+$$
+
+- **Điều kiện bằng nhau và lệch nhau:** Hai công thức chỉ luôn bằng nhau khi mọi site có cùng số lượng quan sát ($n_1 = n_2 = \dots = n_K = \frac{N}{K}$, khi đó $\frac{n_k}{N} = \frac{1}{K}$). Khi kích thước mẫu $n_k$ giữa các site không đều nhau, $\bar{T}_{\text{naive}}$ sẽ phóng đại ảnh hưởng của các site có ít quan sát và làm giảm ảnh hưởng của các site có nhiều quan sát. Tương tự, khi cuộn dữ liệu trên toàn kỳ 5 ngày (20 nhóm site/ngày), trung bình của 20 giá trị `mean_temperature_c` (`22.677356 °C`) bị kéo lệch mạnh về phía ngày `2026-02-06` (vốn chỉ có 25 quan sát/site ở nhiệt độ thấp `21.30`–`21.60 °C`), trong khi trung bình có trọng số thực sự của cả 9,710 quan sát là `222930.50 / 9710 = 22.958857 °C`.
+
+**Đối chiếu định lượng từng ngày từ các thành phần `sum_temperature_c` và `n_observations` của `Gold v1` (`B04_weighted_vs_naive_from_gold_components`):**
 
 {{DAILY_WEIGHTED_TABLE}}
 
-- **Phân tích cụ thể ngày `2026-02-02` (Dùng cho phần trình bày 2 phút của Role B):**
-  - Trong ngày `2026-02-02`, số quan sát của 4 site không bằng nhau: `zone-1` có **625** quan sát (`sum = 13972.50`, `mean = 22.356000`), `zone-2` có **625** quan sát (`sum = 14293.00`, `mean = 22.868800`), `zone-3` có **620** quan sát (`sum = 14508.00`, `mean = 23.400000`), và `zone-4` có **619** quan sát (`sum = 14510.00`, `mean = 23.441034`).
-  - Tính từ thành phần cộng tính của Gold:
-    $$\bar{T}_{\text{weighted}}(\text{2026-02-02}) = \frac{13972.50 + 14293.00 + 14508.00 + 14510.00}{625 + 625 + 620 + 619} = \frac{57283.50}{2489} \approx \mathbf{23.014665\ ^\circ\text{C}}$$
-  - Trong khi đó, trung bình không trọng số của 4 trung bình site là:
-    $$\bar{T}_{\text{naive}}(\text{2026-02-02}) = \frac{22.356000 + 22.868800 + 23.400000 + 23.441034}{4} = \frac{92.065834}{4} \approx \mathbf{23.016459\ ^\circ\text{C}}$$
-  - Vì `zone-3` (`620` dòng) và `zone-4` (`619` dòng) có nhiệt độ trung bình cao hơn (`~23.40`–`23.44 °C`) nhưng lại có ít quan sát hơn `zone-1` và `zone-2` (`625` dòng, `~22.36`–`22.87 °C`), phép tính `AVG(mean_temperature_c)` đã cấp dư trọng số ($1/4 = 25\%$ thay vì $619/2489 \approx 24.87\%$) cho hai site nóng hơn, làm kết quả bị lệch dương **`+0.001794 °C`**. Ngược lại, ở các ngày `2026-02-03` (`720` dòng/site), `2026-02-04` (`720` dòng/site) và `2026-02-06` (`25` dòng/site), do cả 4 site có số quan sát bằng hệt nhau nên hai công thức cho kết quả trùng khớp (`difference = 0.000000 °C`).
+**Phân tích cụ thể ngày `2026-02-02`:**
+
+- Trong ngày `2026-02-02`, số quan sát của 4 site không bằng nhau: `zone-1` có **625** quan sát (`sum = 13972.50`, `mean = 22.356000`), `zone-2` có **625** quan sát (`sum = 14293.00`, `mean = 22.868800`), `zone-3` có **620** quan sát (`sum = 14508.00`, `mean = 23.400000`), và `zone-4` có **619** quan sát (`sum = 14510.00`, `mean = 23.441034`).
+- Tính từ thành phần cộng tính của Gold:
+
+$$
+\bar{T}_{\text{weighted}}(\text{2026-02-02}) = \frac{13972.50 + 14293.00 + 14508.00 + 14510.00}{625 + 625 + 620 + 619} = \frac{57283.50}{2489} \approx \mathbf{23.014665^\circ\text{C}}
+$$
+
+- Trong khi đó, trung bình không trọng số của 4 trung bình site là:
+
+$$
+\bar{T}_{\text{naive}}(\text{2026-02-02}) = \frac{22.356000 + 22.868800 + 23.400000 + 23.441034}{4} = \frac{92.065834}{4} \approx \mathbf{23.016459^\circ\text{C}}
+$$
+
+- Vì `zone-3` (`620` dòng) và `zone-4` (`619` dòng) có nhiệt độ trung bình cao hơn (`~23.40`–`23.44 °C`) nhưng lại có ít quan sát hơn `zone-1` và `zone-2` (`625` dòng, `~22.36`–`22.87 °C`), phép tính `AVG(mean_temperature_c)` đã cấp dư trọng số ($1/4 = 25\%$ thay vì $619/2489 \approx 24.87\%$) cho hai site nóng hơn, làm kết quả bị lệch dương **`+0.001794 °C`**. Ngược lại, ở các ngày `2026-02-03` (`720` dòng/site), `2026-02-04` (`720` dòng/site) và `2026-02-06` (`25` dòng/site), do cả 4 site có số quan sát bằng hệt nhau nên hai công thức cho kết quả trùng khớp (`difference = 0.000000 °C`).
 
 ---
 
@@ -260,3 +279,5 @@ Trong Delta Lake, mỗi bảng (`bronze`, `silver`, `gold`) có nhật ký giao 
 
 **Trả lời:**  
 Tính đúng đắn của các bảng Delta (`bronze`, `silver`, `gold`) phụ thuộc hoàn toàn vào việc các tệp JSON trong thư mục `_delta_log` (như `00000000000000000000.json`, `00000000000000000001.json`) được ghi một cách **nguyên tử, tuần tự và không bị ghi đè** khi tạo phiên bản mới, đồng thời các thao tác đọc và liệt kê thư mục (`LIST`) phải có tính nhất quán đọc-sau-khi-ghi (read-after-write consistency). Một dịch vụ lưu trữ chỉ hỗ trợ các lệnh S3 API cơ bản (`GET`, `PUT`, `LIST`) có thể thiếu cơ chế đảm bảo tính loại trừ tương hỗ (`put-if-absent`) hoặc có độ trễ nhất quán danh sách tệp, dẫn đến nguy cơ hai trình ghi đồng thời tạo trùng một số hiệu version làm hỏng lịch sử bảng. Vì vậy, bên cạnh việc dùng S3A, bài lab bắt buộc áp dụng kỷ luật **single-writer** (chạy tuần tự từng bước trên một Spark driver duy nhất tại một thời điểm) và kiểm chứng trực tiếp bằng các thao tác Delta thực tế trên hạ tầng lưu trữ đích.
+
+Có sử dụng AI hỗ trợ rà soát và chỉnh sửa phần B.

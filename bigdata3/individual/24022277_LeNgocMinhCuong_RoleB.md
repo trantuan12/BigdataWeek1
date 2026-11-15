@@ -180,6 +180,7 @@ $$
 | `2026-02-05` | `340/340/340/341` | 1361 | 31350.00 | **23.034533** | 23.034212 | `-0.000321` | **Khác nhau (count lệch)** |
 | `2026-02-06` | `25/25/25/25` | 100 | 2145.00 | **21.450000** | 21.450000 | `0.000000` | Bằng nhau (count đều) |
 
+
 **Phân tích cụ thể ngày `2026-02-02`:**
 
 - Trong ngày `2026-02-02`, số quan sát của 4 site không bằng nhau: `zone-1` có **625** quan sát (`sum = 13972.50`, `mean = 22.356000`), `zone-2` có **625** quan sát (`sum = 14293.00`, `mean = 22.868800`), `zone-3` có **620** quan sát (`sum = 14508.00`, `mean = 23.400000`), và `zone-4` có **619** quan sát (`sum = 14510.00`, `mean = 23.441034`).
@@ -400,3 +401,5 @@ Trong Delta Lake, mỗi bảng (`bronze`, `silver`, `gold`) có nhật ký giao 
 
 **Trả lời:**  
 Tính đúng đắn của các bảng Delta (`bronze`, `silver`, `gold`) phụ thuộc hoàn toàn vào việc các tệp JSON trong thư mục `_delta_log` (như `00000000000000000000.json`, `00000000000000000001.json`) được ghi một cách **nguyên tử, tuần tự và không bị ghi đè** khi tạo phiên bản mới, đồng thời các thao tác đọc và liệt kê thư mục (`LIST`) phải có tính nhất quán đọc-sau-khi-ghi (read-after-write consistency). Một dịch vụ lưu trữ chỉ hỗ trợ các lệnh S3 API cơ bản (`GET`, `PUT`, `LIST`) có thể thiếu cơ chế đảm bảo tính loại trừ tương hỗ (`put-if-absent`) hoặc có độ trễ nhất quán danh sách tệp, dẫn đến nguy cơ hai trình ghi đồng thời tạo trùng một số hiệu version làm hỏng lịch sử bảng. Vì vậy, bên cạnh việc dùng S3A, bài lab bắt buộc áp dụng kỷ luật **single-writer** (chạy tuần tự từng bước trên một Spark driver duy nhất tại một thời điểm) và kiểm chứng trực tiếp bằng các thao tác Delta thực tế trên hạ tầng lưu trữ đích.
+
+Có sử dụng AI hỗ trợ rà soát và chỉnh sửa phần B.

@@ -18,7 +18,7 @@
 | Upstream Logical SHA-256 | `c50f8252bfb91890975d26b16fe1d2b32f0e283a58e46bd16260b4a3cca0bf0d` |
 | Release ID | `lab3-bd-g10-roleD-20261101` |
 | Cặp snapshot kiểm tra | Silver v1 / Gold v1; Gold lấy nguồn Silver v1 |
-| Run ID Review | `b2c11e2c-20c5-44e7-a8a9-a664e90b605e` |
+| Run ID Review | `56f42e15-4c21-4d7b-9466-ecb40034b2b7` |
 
 ---
 
@@ -219,7 +219,7 @@ Manifest cấp riêng được mount read-only vào container. So SHA-256 chứn
 3. **Danh tính logic:** Digest CSV và digest đọc từ Silver v0 phải cùng bằng `c50f8252bfb91890975d26b16fe1d2b32f0e283a58e46bd16260b4a3cca0bf0d`; candidate phải tiếp tục ghim danh tính đó.
 4. **Refusal demo:** Mixed version và self-review bị từ chối dù các field còn lại hợp lệ; số version và code hash của bản được nhận phải xác định được bằng chứng cụ thể.
 
-Dự đoán được ghi lúc `2026-11-14T22:43:03.057856+00:00`, trước khi thực hiện các assertion.
+Dự đoán được ghi lúc `2026-11-15T07:24:59.442371+00:00`, trước khi thực hiện các assertion.
 
 #### 2.3 Thực thi kiểm chứng độc lập
 
@@ -269,7 +269,7 @@ print('Self-review:', passed, reasons)
 | E_cross_A_actual_baseline | silver_initial_version=0; rows=9610; logical_sha256=c50f8252bfb91890975d26b16fe1d2b32f0e283a58e46bd16260b4a3cca0bf0d | PASS |
 
 
-Toàn bộ review hoàn tất lúc `2026-11-14T22:43:35.728026+00:00`, đạt **16/16 kiểm tra**. Silver/Gold latest version trước và sau không đổi; số thao tác ghi Delta của review là **0**. Kết quả chi tiết gồm byte/hash input, digest logic của handoff, digest của baseline thực và phép tính lại Gold.
+Toàn bộ review hoàn tất lúc `2026-11-15T07:25:37.830674+00:00`, đạt **16/16 kiểm tra**. Silver/Gold latest version trước và sau không đổi; số thao tác ghi Delta của review là **0**. Kết quả chi tiết gồm byte/hash input, digest logic của handoff, digest của baseline thực và phép tính lại Gold.
 
 #### 2.5 Kết luận kiểm tra chéo
 

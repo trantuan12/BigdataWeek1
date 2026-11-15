@@ -262,3 +262,5 @@ Bronze, Silver và Gold có các Delta commit riêng. Manifest liên kết phiê
 
 **Trả lời:**  
 Các lệnh object API thành công chưa kiểm tra được yêu cầu commit, visibility và LogStore mà Delta đang sử dụng. Cần kiểm tra backend với cấu hình writer thực tế. Lượt này có schema rejection, MERGE, replay và time travel trên backend thực theo chế độ một driver ghi tại một thời điểm. Kết quả benchmark chỉ mô tả cấu hình đã kiểm tra, không xác nhận backend S3 bất kỳ hoặc chế độ nhiều driver ghi đồng thời.
+
+Có sử dụng AI hỗ trợ rà soát và chỉnh sửa phần D.

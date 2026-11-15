@@ -137,7 +137,6 @@ def main():
               'snapshot_pair': {key: binding[key] for key in ('silver_version', 'gold_version', 'gold_source_silver_version')},
               'status': 'CANDIDATE_NOT_OWNER_PUBLISHED'},
     }
-    write_json(ev / 'role_A_E_review.json', review)
     if not all(section['passed'] for section in review.values()):
         raise ValueError('A_OR_E_TECHNICAL_REVIEW_FAILED')
     for path in (Path(__file__), ROOT / 'tools/analytics_and_dashboard.py', ROOT / 'src/session.py', ROOT / 'src/run_lab.py'):

@@ -25,7 +25,7 @@ Dự án triển khai kiến trúc **Medallion Lakehouse (Bronze → Silver → 
 | **D** | Đàm Quang Tiến | `24022463` | **Task 4:** Truy vấn SQL Q1–Q3, 2 biểu đồ phiên bản, cài đặt `benchmark_query` & thí nghiệm bố trí A/B | `templates/student_impl.py:benchmark_query`, `tools/analytics_and_dashboard.py`, `sql/`, `tools/check_role_d.py` | Kiểm tra mẫu số quan sát & trung bình có trọng số của `build_gold` (`D_CHECK_B`) | [24022463_DamQuangTien_RoleD.md](individual/24022463_DamQuangTien_RoleD.md) |
 | **E** | Lê Toàn | `24022466` | **Task 5:** Cài đặt `validate_release_binding`, 5 gate + 35 ca biên, review Gold độc lập, Catalog & Lineage | `templates/student_impl.py:validate_release_binding`, `tools/check_role_e.py`, `tests/test_role_e_review.py` | Xác thực byte 16 input, danh tính handoff & Silver v0 của Role A (`E_CHECK_A`) | [24022466_LeToan_RoleE.md](individual/24022466_LeToan_RoleE.md) |
 
-Xem chi tiết bảng đóng góp chuẩn tại [contributions.csv](contributions.csv), kiểm tra chéo tại [manual_checks.csv](manual_checks.csv), báo cáo nhóm tại [experiment_report.md](experiment_report.md) và tổng hợp kiểm tra tại [KIEM_TRA_ROLE_A_E.md](KIEM_TRA_ROLE_A_E.md).
+Xem chi tiết bảng đóng góp chuẩn tại [contributions.csv](contributions.csv), kiểm tra chéo tại [manual_checks.csv](manual_checks.csv) và báo cáo nhóm tại [experiment_report.md](experiment_report.md).
 
 ---
 
@@ -68,9 +68,3 @@ Xem chi tiết bảng đóng góp chuẩn tại [contributions.csv](contribution
 ![Biểu đồ trung bình nhiệt độ theo ngày có trọng số](evidence/daily_mean.png)
 
 ![Biểu đồ tỷ lệ quan sát đến muộn](evidence/late_fraction.png)
-
-### Kiểm tra phần E
-
-Hồ sơ E dùng cùng bố cục đánh giá cá nhân với A–D tại [individual/24022466_LeToan_RoleE.md](individual/24022466_LeToan_RoleE.md). Hàm `validate_release_binding` nằm trong `templates/student_impl.py`; catalog và candidate do bước `release` xuất. Công cụ `tools/check_role_e.py` đối chiếu snapshot, catalog, lineage và hai archive mã nguồn của incremental và release validator theo từng hash riêng.
-
-Chạy kiểm thử metadata và review E từ thư mục `bigdata3` bằng `python -B -m unittest discover -s tests -p "test_release_binding.py"` và `python -B -m unittest discover -s tests -p "test_role_e_review.py"`. Khi runtime và snapshot của nhóm sẵn sàng, chạy `python tools/check_role_e.py --config config/team.json --trusted-manifest /instructor/trusted_lab3_inputs.json` trong driver.

@@ -80,7 +80,7 @@ def choose_revisions(changes_df):
 | `R010005` | `2026-02-06T00:35:00Z` | row `5` (`19.50 °C`) | row `135` (`20.50 °C`) | `source_row` nhỏ hơn (`5 < 135`) |
 
 
-- **Chứng minh tính bất biến khi đảo thứ tự dòng (`M03`):** Thử nghiệm đảo ngược thứ tự dòng và xáo trộn ngẫu nhiên (repartition/shuffle) cho kết quả 130 winners và provenance giống hệt 100% (`winner_reordering_passed = true`). Ngược lại, nếu dùng cách duyệt tuần tự giữ dòng cuối cùng (như dictionary comprehension `{r['record_id']: r for r in incoming}`), cả **10/10 khóa đồng hạng** (`R002001`–`R002005` và `R010001`–`R010005`) đều chọn sai sang các dòng `131`–`140` có nhiệt độ lệch `+1.00 °C`.
+- **Kiểm tra tính bất biến khi đổi thứ tự dòng (`M03`):** Spark runner chạy lại `choose_revisions` với đầu vào sắp theo `source_row` giảm dần và thu được cùng SHA-256 logic. Bộ kiểm tra độc lập bằng Python so sánh kết quả trên đầu vào gốc, đầu vào đảo ngược và đầu vào xáo trộn với seed cố định. Cả ba cách đều chọn cùng 130 winners, khớp cả giá trị và provenance. Với thứ tự tệp gốc, cách giữ dòng gặp cuối cùng chọn sai cả **10/10 khóa đồng hạng**, lấy các dòng `131`–`140` có nhiệt độ cao hơn winner `1.00 °C`.
 
 #### 2. Cài đặt `merge_silver`: Hợp nhất có điều kiện nghiêm ngặt vào Delta Silver (`M02`)
 
@@ -191,8 +191,8 @@ def merge_silver(spark, silver_path, winners_df):
 
 ## Phần 2: Kiểm tra chéo độc lập (10 điểm)
 
-### Thao tác được chỉ định: Check Member D's result-equivalence evidence (`C_CHECK_D`)
-*(Kiểm tra bằng chứng tương đương kết quả thí nghiệm bố trí vật lý Layout A và Layout B của Thành viên D)*
+### Thao tác được chỉ định: Kiểm tra bằng chứng tương đương kết quả thí nghiệm bố trí vật lý Layout A và Layout B của Thành viên D (`C_CHECK_D`)
+
 
 #### 2.1 Mục tiêu kiểm tra
 
@@ -221,28 +221,45 @@ Thực thi kịch bản kiểm tra của Role C:
 python tools/check_role_c.py --config config/team.json
 ```
 
-Đoạn mã Python dưới đây minh họa cách kiểm chứng trực tiếp dự đoán đối với một bản ghi cũ/đồng hạng và kiểm tra tương đương kết quả A/B của Role D (dùng cho cả kiểm tra tự động và phần trình bày 2 phút của Role C):
+Chạy đoạn mã sau từ thư mục gốc của Lab 3 sau khi có `data/` và `evidence/`. Khi demo, dự đoán trước rằng `R010001` chọn dòng 1 và `R003001` giữ dòng 3001. Sau đó đối chiếu provenance trong Silver `v1`, so sánh mã băm logic với Silver `v2` và kiểm tra kết quả A/B của Role D.
 
 ```python
+import json
 import sys
-from decimal import Decimal
 from pathlib import Path
 sys.path[:0] = ['src', 'templates', 'tools']
 from common import load_csv, load_registry, logical_sha256, read_json, validate_rows
-from check_role_c import apply_merge_reference, expected_benchmark_from_gold, select_incoming_winners
+from check_role_c import apply_merge_reference, expected_benchmark_from_gold
 
 registry = load_registry(Path('data/handoff/sensors.csv'))
 baseline = validate_rows(load_csv(Path('data/handoff/curated.csv')), registry, True)
 incoming = validate_rows(load_csv(Path('data/changes/changes_batch02.csv')), registry, False)
 
 # 1. Kiểm tra tie-break và stale revision (Role C Demo)
-winners, superseded = select_incoming_winners(incoming)
-merged, _, _, counts, traces = apply_merge_reference(baseline, incoming)
+_, _, _, counts, traces = apply_merge_reference(baseline, incoming)
 assert counts == {'updated_newer': 20, 'unchanged_stale': 10, 'inserted': 100}
 assert traces['R010001']['selected']['source_row'] == 1       # Tie-break: row 1 (19.10 C) thắng row 131 (20.10 C)
 assert traces['R003001']['selected']['source_row'] == 3001    # Stale: giữ observations_a.csv row 3001 (18.10 C)
 
-# 2. Kiểm tra chéo C_CHECK_D: Tương đương kết quả A/B với 100x Gold ngày 2026-02-06
+def read_silver(filename):
+    with Path('evidence', filename).open(encoding='utf-8') as file:
+        return [json.loads(line) for line in file if line.strip()]
+
+
+silver_v1 = read_silver('silver_after_batch02.jsonl')
+silver_v2 = read_silver('silver_replay.jsonl')
+selected_rows = {row['record_id']: row for row in silver_v1}
+for record_id in ('R010001', 'R003001'):
+    selected = selected_rows[record_id]
+    assert selected == traces[record_id]['selected']
+    print(record_id, selected['source_object'], selected['source_row'],
+          selected['source_sha256'], selected['temperature_c'])
+
+assert len(silver_v1) == len(silver_v2) == 9710
+assert logical_sha256(silver_v1) == logical_sha256(silver_v2)
+print('Silver v1 = Silver v2:', logical_sha256(silver_v1))
+
+# 2. So sánh sáu lần đo A/B với Gold ngày 2026-02-06 nhân hệ số 100.
 gold_v1 = read_json(Path('evidence/gold_after_batch02.json'))
 bench = read_json(Path('evidence/benchmark_report.json'))
 expected_ab = expected_benchmark_from_gold(gold_v1, bench['benchmark_copies'], '2026-02-06')
@@ -282,11 +299,11 @@ Toàn bộ quá trình kiểm tra hoàn tất lúc `2026-11-14T22:39:21.632010+0
 
 #### 2.5 Kết luận kiểm tra chéo
 
-Bằng chứng tương đương kết quả (`result-equivalence evidence`) của Thành viên D là hoàn toàn chính xác, trung thực và có thể tái lập. Sự chênh lệch thời gian chạy trung vị giữa Layout A (**1.871164200 giây**, đọc 32 file) và Layout B (**0.859027120 giây**, đọc 1 file, tỷ số speedup **2.178236×**) xuất phát từ việc cắt tỉa phân vùng (`PartitionFilters`) và giảm lượng dữ liệu đọc trên cùng một câu truy vấn tương đương ngữ nghĩa, không phải do thay đổi logic tính toán hay làm sai lệch mẫu số.
+Cả sáu lần đo do Thành viên D lưu đều cho cùng bốn dòng tổng hợp và khớp với phép tính độc lập từ Silver `v1` và Gold `v1`. Spark ghi nhận Layout A đọc 32 tệp mỗi lần đo, với trung vị **1.871164200 giây**, và Layout B đọc 1 tệp mỗi lần đo, với trung vị **0.859027120 giây**. Tỷ số trung vị A/B là **2.178236**. Kế hoạch B có `PartitionFilters` theo ngày, phù hợp với số tệp thực đọc thấp hơn. Hai layout cũng khác về kích thước tệp, độ nén và chi phí lập lịch, nên tỷ số này phản ánh tổng hợp các yếu tố trong lượt chạy đã đo.
 
 ---
 
-## Phần 3: Trả lời câu hỏi phỏng vấn thoát (10 điểm)
+## Phần 3: Trả lời câu hỏi (10 điểm)
 
 ### Câu 1: Tại sao một thao tác merge không thay đổi dữ liệu (no-op merge) vẫn có thể ghi thêm một phiên bản commit mới vào lịch sử Delta mà không vi phạm tính lũy đẳng (idempotence)?
 
@@ -298,7 +315,7 @@ Tính lũy đẳng (idempotence) của một phép biến đổi dữ liệu đ�
 ### Câu 2: Tại sao một kiểm tra miền giá trị hợp lệ (passing range check) không đồng nghĩa với việc xác lập tính chính xác của phép đo (measurement accuracy)?
 
 **Trả lời:**  
-Kiểm tra miền giá trị (ví dụ nhiệt độ nằm trong khoảng hợp lệ `[-50, 60] °C` và không bị `NULL`) chỉ xác nhận bản ghi tuân thủ **ràng buộc cú pháp và miền hợp đồng** (syntactic/domain validity) để không làm hỏng pipeline tính toán. Nó không thể phát hiện sai số hệ thống, độ trôi cảm biến (sensor drift), hay nhiễu vật lý nằm bên trong khoảng hợp lệ đó. Trong bài thực hành này, ngay cả các bản ghi hợp lệ vượt qua `validate_rows` vẫn tồn tại những điểm lệch nhất định khi đối chiếu với bộ mẫu kiểm định `qa_reference.csv`. Do đó, hợp đồng dữ liệu quy định chỉ dùng `qa_reference.csv` để đánh giá chất lượng và ghi nhận giới hạn trong metadata, tuyệt đối không tự ý lấy giá trị tham chiếu QA để sửa hay ghi đè giá trị quan sát thực tế trong Silver và Gold.
+Kiểm tra miền giá trị xác nhận nhiệt độ có giá trị hữu hạn trong khoảng **`[-30, 60] °C`** theo [hợp đồng được thực thi](../src/common.py). Một cảm biến bị lệch chuẩn vẫn có thể trả về nhiệt độ nằm trong khoảng này. Trong lượt chạy, một số quan sát qua `validate_rows` vẫn chênh lệch với mẫu kiểm định `qa_reference.csv`. Nhóm dùng mẫu QA để đánh giá chất lượng và ghi nhận giới hạn trong metadata, đồng thời giữ nguyên giá trị quan sát trong Silver và Gold.
 
 ---
 
@@ -312,7 +329,7 @@ Tập dữ liệu benchmark (`971,000` dòng) được tạo ra bằng phép tí
 ### Câu 4: Tại sao một manifest phát hành (release manifest) không phải là một giao dịch đa bảng/đa đối tượng (cross-table transaction)?
 
 **Trả lời:**  
-Mỗi bảng Delta (`bronze`, `silver`, `gold`) quản lý tính nguyên tử (ACID) riêng biệt trong phạm vi thư mục `_delta_log` của chính bảng đó; không có giao thức cam kết hai pha (two-phase commit) nguyên tử trải rộng đồng thời trên cả ba bảng và các tệp JSON xuất ra trên S3. Tệp `release_manifest.json` và `snapshot_binding.json` đóng vai trò là **giao thức phía người tiêu dùng** (consumer protocol): chúng ghim tường minh cặp phiên bản đã được kiểm định (`Silver v1` và `Gold v1` có `gold_source_silver_version = 1`) và được ghi sau cùng (manifest-last) vào một prefix phát hành mới. Cơ chế này giúp analyst đọc đúng cặp snapshot nhất quán và phát hiện các bản ghi trộn phiên bản (như gate `R02_mixed_version`), nhưng bản thân tệp manifest không tự động khóa quyền truy cập IAM, không phải chữ ký mật mã, và không tự động rollback các bảng nếu một bước giữa chừng bị lỗi.
+Mỗi bảng Delta ghi commit riêng vào `_delta_log` của bảng đó. Nếu bước ghi Gold thất bại sau khi Silver đã commit, commit của Silver vẫn tồn tại. Trong lượt chạy này, [release candidate](../evidence/release_candidate/release_manifest.json) ghim cặp Silver `v1` và Gold `v1` với `gold_source_silver_version = 1`. Gate `mixed_version` từ chối cặp phiên bản không khớp. Candidate đang ở trạng thái `CANDIDATE_NOT_OWNER_PUBLISHED`. Khi owner thực hiện bước công bố tùy chọn, quy trình ghi các artifact vào prefix mới rồi ghi `release_manifest.json` sau cùng để analyst biết bộ artifact đã sẵn sàng.
 
 ---
 

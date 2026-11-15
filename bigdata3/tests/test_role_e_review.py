@@ -6,11 +6,32 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
-from check_role_e import catalog_issues, expected_binding, lineage_issues
+from check_role_e import catalog_issues, code_binding_issues, expected_binding, lineage_issues
 from common import read_json
 
 
 class RoleEReviewTests(unittest.TestCase):
+    def test_separate_generating_and_validator_archives(self):
+        import hashlib
+        from tempfile import TemporaryDirectory
+        generating = b'# Incremental implementation\n'
+        validator = b'# Later release validator\n'
+        generating_hash = hashlib.sha256(generating).hexdigest()
+        validator_hash = hashlib.sha256(validator).hexdigest()
+        binding = {'code_sha256': generating_hash, 'release_validator_sha256': validator_hash}
+        expected = {'code_sha256': generating_hash}
+        with TemporaryDirectory() as folder:
+            directory = Path(folder)
+            (directory / (generating_hash + '.py')).write_bytes(generating)
+            archive = directory / (validator_hash + '.py')
+            archive.write_bytes(validator)
+            self.assertEqual(code_binding_issues(binding, expected, directory), [])
+            self.assertIn('CODE_BINDING', code_binding_issues(binding, {'code_sha256': '0' * 64}, directory))
+            archive.write_bytes(b'# Tampered archive\n')
+            self.assertIn('release_validator_sha256', code_binding_issues(binding, expected, directory))
+            archive.unlink()
+            self.assertIn('release_validator_sha256', code_binding_issues(binding, expected, directory))
+
     @classmethod
     def setUpClass(cls):
         ev = ROOT / read_json(ROOT / 'config/team.json')['evidence_dir']

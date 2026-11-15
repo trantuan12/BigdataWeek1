@@ -68,3 +68,9 @@ Xem chi tiết bảng đóng góp chuẩn tại [contributions.csv](contribution
 ![Biểu đồ trung bình nhiệt độ theo ngày có trọng số](evidence/daily_mean.png)
 
 ![Biểu đồ tỷ lệ quan sát đến muộn](evidence/late_fraction.png)
+
+### Kiểm tra phần E
+
+Hồ sơ E dùng cùng bố cục đánh giá cá nhân với A–D tại [individual/24022466_LeToan_RoleE.md](individual/24022466_LeToan_RoleE.md). Hàm `validate_release_binding` nằm trong `templates/student_impl.py`; catalog và candidate do bước `release` xuất. Công cụ `tools/check_role_e.py` đối chiếu snapshot, catalog, lineage và hai archive mã nguồn của incremental và release validator theo từng hash riêng.
+
+Chạy kiểm thử metadata và review E từ thư mục `bigdata3` bằng `python -B -m unittest discover -s tests -p "test_release_binding.py"` và `python -B -m unittest discover -s tests -p "test_role_e_review.py"`. Khi runtime và snapshot của nhóm sẵn sàng, chạy `python tools/check_role_e.py --config config/team.json --trusted-manifest /instructor/trusted_lab3_inputs.json` trong driver.

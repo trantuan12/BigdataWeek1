@@ -4,6 +4,7 @@ from collections import defaultdict
 from copy import deepcopy
 from datetime import datetime, timezone
 import json
+import re
 from pathlib import Path
 import sys
 import uuid
@@ -19,6 +20,22 @@ from verify_results import aggregate
 
 BINDING_KEYS = ('handoff_logical_sha256', 'code_sha256', 'silver_path', 'silver_version',
                 'gold_path', 'gold_version', 'gold_source_silver_version')
+
+
+def code_binding_issues(binding, expected, code_directory):
+    """Verify the generating and release-validator archives independently."""
+    issues = []
+    if binding.get('code_sha256') != expected.get('code_sha256'):
+        issues.append('CODE_BINDING')
+    for key in ('code_sha256', 'release_validator_sha256'):
+        digest = binding.get(key)
+        if not isinstance(digest, str) or re.fullmatch(r'[a-f0-9]{64}', digest) is None:
+            issues.append(key)
+            continue
+        archive = Path(code_directory) / (digest + '.py')
+        if not archive.is_file() or sha256_file(archive) != digest:
+            issues.append(key)
+    return issues
 
 
 def expected_binding(state):
@@ -201,10 +218,8 @@ def main():
         check('E_reviewer_assignment', binding['reviewer'].startswith(reviewer['student_id'] + ' - ')
               and binding['reviewer'] != binding['author'],
               {'assigned_reviewer': binding['reviewer'], 'transformation_author': binding['author'], 'steward': binding['steward']})
-        implementation = sha256_file(ROOT / 'templates/student_impl.py')
-        check('E_generating_and_validator_code', implementation == expected['code_sha256'] == binding['code_sha256']
-              == binding['release_validator_sha256']
-              == sha256_file(ev / 'code_versions' / (expected['code_sha256'] + '.py')),
+        code_issues = code_binding_issues(binding, expected, ev / 'code_versions')
+        check('E_generating_and_validator_code', not code_issues,
               {'generating_code_sha256': expected['code_sha256'], 'validator_sha256': binding['release_validator_sha256']})
         manifest = read_json(candidate / 'release_manifest.json')
         expected_objects = {'gold.json', 'snapshot_binding.json', 'catalog.json'}

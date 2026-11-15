@@ -139,6 +139,8 @@ SHA-256 implementation tạo kết quả: `739d95ff27e0e85e8549b46d4b66d2c0f790b
 
 Trạng thái mới nhất của Silver có commit replay v2, nhưng candidate vẫn ghim Silver v1 là nguồn thực sự tạo Gold. Nội dung replay bằng nhau không cho phép âm thầm thay version trong binding.
 
+Generating-code hash được đối chiếu với `state.final_implementation_sha256` và bản lưu tương ứng. Release-validator hash được kiểm tra riêng với bản lưu dùng tại bước release. Hai hash có thể khác nhau nếu validator được cập nhật sau incremental. `tools/check_role_e.py` kiểm tra đầy đủ cả hai archive và từ chối file thiếu hoặc bị đổi byte.
+
 #### 4. Kiểm tra catalog và hash các object candidate
 
 | Dataset | Version | Rows đo thực | Phân loại |
@@ -311,3 +313,5 @@ Manifest ràng buộc path, version và hash sau khi các lần ghi riêng hoàn
 
 **Trả lời:**  
 Một API object có thể đọc/ghi được nhưng chưa chứng minh hành vi commit/visibility phù hợp với LogStore và chế độ writer mà Delta sử dụng. Cần smoke test và các kiểm tra bảng trên backend thực. Bằng chứng trong lượt này giới hạn ở cấu hình đã thử và single writer với schema rejection, MERGE, replay, time travel; không suy thành kiểm thử mọi backend S3 hoặc nhiều driver ghi đồng thời.
+
+Có sử dụng AI hỗ trợ rà soát và chỉnh sửa phần E.

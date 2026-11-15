@@ -260,3 +260,4 @@ Giao thức Delta Lake phụ thuộc vào **tính nguyên tử và tính nhất 
 
 Một hệ thống lưu trữ đối tượng dù đáp ứng các lệnh S3 API (`GET`, `PUT`, `DELETE`, `LIST`) vẫn cần được kiểm tra với cấu hình Delta/LogStore cụ thể. Trong phạm vi bài này, các probe schema, MERGE, replay và time travel đã chạy trên backend thực với **một driver ghi tại một thời điểm**. Đây không phải bằng chứng kiểm thử ghi đồng thời nhiều driver và không được suy rộng sang backend hoặc chế độ concurrency khác.
 
+Có sử dụng AI hỗ trợ rà soát và chỉnh sửa phần A.

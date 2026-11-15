@@ -202,7 +202,7 @@ def build_role_c_record(root, reports, ev):
     individual = reports / 'individual'
     individual.mkdir(exist_ok=True)
     code_prefix = Path(os.path.relpath(root, individual)).as_posix()
-    for folder in ('evidence/', 'templates/'):
+    for folder in ('evidence/', 'templates/', 'src/'):
         doc = doc.replace('](../../' + folder, '](' + code_prefix + '/' + folder)
     (individual / filename).write_text(doc, encoding='utf-8')
 

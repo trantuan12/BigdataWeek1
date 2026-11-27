@@ -5,6 +5,9 @@ See schemas/decision_contract.json and Lab4_Decision_Support_Data_Driven_Action.
 for exact formulas and edge-case specifications.
 """
 
+from datetime import datetime, timedelta
+from decimal import Decimal, InvalidOperation, ROUND_HALF_UP
+
 
 def fit_baseline(rows: list[dict], contract: dict) -> dict[str, dict]:
     """Fit per-sensor historical location and scale parameters on past Silver data.
@@ -42,7 +45,33 @@ def score_event(event: dict, baseline: dict, threshold: str, contract: dict) -> 
         5. Fresh event with Decimal(score_str) >= Decimal(str(threshold)) -> {"score": score_str, "route": "ALERT", "reason": "THRESHOLD"}
         6. Otherwise -> {"score": score_str, "route": "NORMAL", "reason": "BELOW_THRESHOLD"}
     """
-    raise NotImplementedError("T2: implement score_event")
+    stats = baseline.get(event.get("sensor_id"))
+    if stats is None or stats["n"] < contract["min_baseline_rows"]:
+        return {"score": None, "route": "HOLD", "reason": "INSUFFICIENT_BASELINE"}
+
+    try:
+        temperature = Decimal(str(event.get("temperature_c")))
+    except InvalidOperation:
+        return {"score": None, "route": "HOLD", "reason": "INVALID_VALUE"}
+    if not temperature.is_finite() or not (
+        Decimal(contract["min_temperature_c"])
+        <= temperature
+        <= Decimal(contract["max_temperature_c"])
+    ):
+        return {"score": None, "route": "HOLD", "reason": "INVALID_VALUE"}
+
+    quantum = Decimal(1).scaleb(-contract["score_decimal_places"])
+    distance = abs(temperature - Decimal(stats["median_c"]))
+    score = (distance / Decimal(stats["scale_c"])).quantize(quantum, rounding=ROUND_HALF_UP)
+    score_text = format(score, "f")
+    lag = datetime.fromisoformat(event["ingest_time_utc"]) - datetime.fromisoformat(
+        event["event_time_utc"]
+    )
+    if lag > timedelta(seconds=contract["late_limit_seconds"]):
+        return {"score": score_text, "route": "HOLD", "reason": "LATE_FOR_ACTION"}
+    if score >= Decimal(str(threshold)):
+        return {"score": score_text, "route": "ALERT", "reason": "THRESHOLD"}
+    return {"score": score_text, "route": "NORMAL", "reason": "BELOW_THRESHOLD"}
 
 
 def evaluate(predictions: list[dict], labels: dict[str, int], contract: dict) -> dict:
@@ -60,7 +89,70 @@ def evaluate(predictions: list[dict], labels: dict[str, int], contract: dict) ->
         - Include held_positive in positive_total for end_to_end_recall = tp / positive_total.
         - cost_units = 50*fn + 10*fp + 2*alerts + 10*hold; cost = cost_units / 10.
     """
-    raise NotImplementedError("T2: implement evaluate")
+    if any(label not in (0, 1) for label in labels.values()):
+        raise ValueError("labels must be 0 or 1")
+
+    seen = set()
+    tp = fp = tn = fn = hold = held_positive = 0
+    for prediction in predictions:
+        record_id = prediction.get("record_id")
+        if record_id is None or record_id not in labels:
+            raise ValueError(f"prediction has no matching label: {record_id!r}")
+        if record_id in seen:
+            raise ValueError(f"duplicate prediction record_id: {record_id!r}")
+        seen.add(record_id)
+
+        route = prediction["route"]
+        positive = labels[record_id] == 1
+        if route == "ALERT":
+            tp += positive
+            fp += not positive
+        elif route == "NORMAL":
+            fn += positive
+            tn += not positive
+        elif route == "HOLD":
+            hold += 1
+            held_positive += positive
+        else:
+            raise ValueError(f"invalid prediction route: {route!r}")
+
+    if len(seen) != len(labels):
+        raise ValueError("labels contain record_ids with no prediction")
+
+    n = len(predictions)
+    eligible = n - hold
+    alerts = tp + fp
+    positive_total = tp + fn + held_positive
+    weights = contract["cost_units"]
+    cost_units = (
+        weights["false_negative"] * fn
+        + weights["false_positive"] * fp
+        + weights["alert_review"] * alerts
+        + weights["hold_review"] * hold
+    )
+
+    def ratio(numerator: int, denominator: int) -> float | None:
+        return numerator / denominator if denominator else None
+
+    return {
+        "n": n,
+        "eligible": eligible,
+        "hold": hold,
+        "tp": tp,
+        "fp": fp,
+        "tn": tn,
+        "fn": fn,
+        "alerts": alerts,
+        "positive_total": positive_total,
+        "held_positive": held_positive,
+        "precision": ratio(tp, alerts),
+        "recall": ratio(tp, tp + fn),
+        "f1": ratio(2 * tp, 2 * tp + fp + fn),
+        "coverage": ratio(eligible, n),
+        "end_to_end_recall": ratio(tp, positive_total),
+        "cost_units": cost_units,
+        "cost": cost_units / contract["cost_display_divisor"],
+    }
 
 
 def make_action_key(team_id: str, event: dict, policy_id: str) -> str:

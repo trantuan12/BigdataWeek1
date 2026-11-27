@@ -1,0 +1,10 @@
+# Keep the exact fixture bytes required by the trusted input manifest.
+data/**/*.csv text eol=crlf
+data/upstream/*.json text eol=lf
+data/upstream/*.jsonl text eol=lf
+schemas/*.json text eol=lf
+manifests/*.json text eol=lf
+
+# The preliminary policy also records the exact bytes of its replay module.
+individual/tv3/replay_validation_impl.py text eol=lf
+individual/tv3/*.json text eol=lf

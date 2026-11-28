@@ -5,8 +5,12 @@ See schemas/decision_contract.json and Lab4_Decision_Support_Data_Driven_Action.
 for exact formulas and edge-case specifications.
 """
 
+import hashlib
+import json
+from collections import defaultdict
 from datetime import datetime, timedelta
 from decimal import Decimal, InvalidOperation, ROUND_HALF_UP
+from statistics import median
 
 
 def fit_baseline(rows: list[dict], contract: dict) -> dict[str, dict]:
@@ -28,7 +32,48 @@ def fit_baseline(rows: list[dict], contract: dict) -> dict[str, dict]:
         - Compute scale_c = max(1.4826 * MAD, 0.50) using Decimal ROUND_HALF_UP.
         - Return statistics for all sensors present in rows (do not filter n < 30 here).
     """
-    raise NotImplementedError("T1: implement fit_baseline")
+    cutoff = datetime.fromisoformat(contract["fit_cutoff_utc"])
+    min_temperature = Decimal(contract["min_temperature_c"])
+    max_temperature = Decimal(contract["max_temperature_c"])
+    mad_scale = Decimal(contract["mad_scale"])
+    scale_floor = Decimal(contract["scale_floor_c"])
+
+    temperatures = defaultdict(list)
+    seen = set()
+    for row in rows:
+        record_id = row["record_id"]
+        if record_id in seen:
+            raise ValueError(f"duplicate historical record_id: {record_id!r}")
+        seen.add(record_id)
+
+        event_time = datetime.fromisoformat(row["event_time_utc"])
+        ingest_time = datetime.fromisoformat(row["ingest_time_utc"])
+        if event_time.tzinfo is None or ingest_time.tzinfo is None:
+            raise ValueError(f"historical timestamps must include an offset: {record_id!r}")
+        if event_time >= cutoff or ingest_time >= cutoff:
+            raise ValueError(f"historical record reaches or exceeds cutoff: {record_id!r}")
+
+        try:
+            temperature = Decimal(str(row.get("temperature_c")))
+        except InvalidOperation as exc:
+            raise ValueError(f"invalid historical temperature: {record_id!r}") from exc
+        if not temperature.is_finite() or not min_temperature <= temperature <= max_temperature:
+            raise ValueError(f"invalid historical temperature: {record_id!r}")
+
+        temperatures[row["sensor_id"]].append(temperature)
+
+    baseline = {}
+    for sensor_id, values in temperatures.items():
+        center = median(values)
+        mad = median([abs(value - center) for value in values])
+        scale = max(mad_scale * mad, scale_floor)
+        baseline[sensor_id] = {
+            "n": len(values),
+            "median_c": format(center.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP), "f"),
+            "mad_c": format(mad.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP), "f"),
+            "scale_c": format(scale.quantize(Decimal("0.000001"), rounding=ROUND_HALF_UP), "f"),
+        }
+    return baseline
 
 
 def score_event(event: dict, baseline: dict, threshold: str, contract: dict) -> dict:
@@ -164,4 +209,13 @@ def make_action_key(team_id: str, event: dict, policy_id: str) -> str:
     with ensure_ascii=False and separators=(",", ":").
     Never include batch_id, checkpoint path, arrival order, or wall-clock timestamps.
     """
-    raise NotImplementedError("T3: implement make_action_key")
+    key_fields = [
+        team_id,
+        event["source_object"],
+        int(event["source_row"]),
+        event["source_sha256"],
+        event["record_id"],
+        policy_id,
+    ]
+    payload = json.dumps(key_fields, ensure_ascii=False, separators=(",", ":"))
+    return hashlib.sha256(payload.encode("utf-8")).hexdigest()

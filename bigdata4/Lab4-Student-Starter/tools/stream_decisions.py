@@ -3,6 +3,7 @@
 Python mode is an explicit non-Spark functional fallback for local debugging.
 """
 import argparse
+import json
 import os
 import platform
 import sys
@@ -155,7 +156,8 @@ def main():
         )
         query.awaitTermination()
         runtime_meta.update(query_id=str(query.id), run_id=str(query.runId))
-        write_json(work_dir / f"stream_progress_{args.label}.json", query.recentProgress)
+        progress = [json.loads(update.json) for update in query.recentProgress]
+        write_json(work_dir / f"stream_progress_{args.label}.json", progress)
         spark.stop()
 
     runtime_meta["wall_seconds"] = time.perf_counter() - run_start

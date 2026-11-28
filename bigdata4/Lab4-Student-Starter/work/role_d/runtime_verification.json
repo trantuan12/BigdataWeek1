@@ -1,0 +1,303 @@
+{
+  "member": "D",
+  "student_id": "24022463",
+  "policy_id": "d6f6c09805b027415068f1a747f36ad51b6fdc57d0ebfaf11e40d34fdaa73b85",
+  "threshold": "1.50",
+  "decision_code_sha256": "aef5159cd84701151d1b07a68451298ea5482dc618442e7e0c581b85c85c03cc",
+  "review_selection": "One high-scoring cold drop and two high-scoring hot spikes across distinct sensors. Manual observation for the two lowest eligible alert scores under the lab cap.",
+  "reviews": [
+    {
+      "record_id": "L4T000461",
+      "sensor_id": "S01",
+      "decision_id": "53f7d9f38eace65d8cf5a38f8e66e56c9dc905a98d9cfa90fa0a51c349138368",
+      "event_time_utc": "2026-02-11T09:55:00Z",
+      "ingest_time_utc": "2026-02-11T09:56:00Z",
+      "source_file": "data/event_sources/test_source.csv",
+      "source_row": 461,
+      "source_sha256": "7ba71d62d9e1f371ce952eb62ff465ed45f246c83bf13be5b7231ec70ba1e82d",
+      "test_part": "data/events/test/part-002.csv",
+      "temperature_c": "5.81",
+      "median_c": "22.10",
+      "score": "5.493727",
+      "decision": "APPROVED",
+      "reason": "S01 L4T000461 source row 461 verified at 5.81 C, score 5.493727: high-priority cold drop against median 22.10 C; request sandbox inspection",
+      "response": "work/review_01.json",
+      "ticket_id": "TICKET-53f7d9f38eace65d"
+    },
+    {
+      "record_id": "L4T000231",
+      "sensor_id": "S11",
+      "decision_id": "f0d7b36c396e864e2ae6114df54f4a5b764a50c0a27624d096df5d028b31a26c",
+      "event_time_utc": "2026-02-11T08:55:10Z",
+      "ingest_time_utc": "2026-02-11T08:56:40Z",
+      "source_file": "data/event_sources/test_source.csv",
+      "source_row": 231,
+      "source_sha256": "7ba71d62d9e1f371ce952eb62ff465ed45f246c83bf13be5b7231ec70ba1e82d",
+      "test_part": "data/events/test/part-001.csv",
+      "temperature_c": "38.72",
+      "median_c": "23.10",
+      "score": "5.267773",
+      "decision": "APPROVED",
+      "reason": "S11 L4T000231 source row 231 verified at 38.72 C, score 5.267773: high-priority hot spike against median 23.10 C; request sandbox inspection",
+      "response": "work/review_02.json",
+      "ticket_id": "TICKET-f0d7b36c396e864e"
+    },
+    {
+      "record_id": "L4T000217",
+      "sensor_id": "S17",
+      "decision_id": "dde210322b5997e81eae081e9aef373a33f1bbc7e4eda5e1bae97145d4ed175b",
+      "event_time_utc": "2026-02-11T08:50:16Z",
+      "ingest_time_utc": "2026-02-11T08:51:16Z",
+      "source_file": "data/event_sources/test_source.csv",
+      "source_row": 217,
+      "source_sha256": "7ba71d62d9e1f371ce952eb62ff465ed45f246c83bf13be5b7231ec70ba1e82d",
+      "test_part": "data/events/test/part-001.csv",
+      "temperature_c": "38.55",
+      "median_c": "23.70",
+      "score": "5.008094",
+      "decision": "APPROVED",
+      "reason": "S17 L4T000217 source row 217 verified at 38.55 C, score 5.008094: high-priority hot spike against median 23.70 C; request sandbox inspection",
+      "response": "work/review_03.json",
+      "ticket_id": "TICKET-dde210322b5997e8"
+    },
+    {
+      "record_id": "L4T000340",
+      "sensor_id": "S20",
+      "decision_id": "596ca0c22180bce0ce793fdff6b5e3c03f1b4097df0e5264eecbc59f2112e70a",
+      "event_time_utc": "2026-02-11T09:20:19Z",
+      "ingest_time_utc": "2026-02-11T09:22:04Z",
+      "source_file": "data/event_sources/test_source.csv",
+      "source_row": 340,
+      "source_sha256": "7ba71d62d9e1f371ce952eb62ff465ed45f246c83bf13be5b7231ec70ba1e82d",
+      "test_part": "data/events/test/part-001.csv",
+      "temperature_c": "26.46",
+      "median_c": "22.00",
+      "score": "1.504114",
+      "decision": "REJECTED",
+      "reason": "S20 L4T000340 source row 340 verified at 26.46 C, score 1.504114: score is only 0.004114 above the frozen threshold; keep for manual observation under the three-ticket lab cap",
+      "response": "work/review_04.json",
+      "ticket_id": null
+    },
+    {
+      "record_id": "L4T000548",
+      "sensor_id": "S08",
+      "decision_id": "2b94eeaeb77804e87c79695c77dbcee8a4edc75db8db34f903d3df50dbea5300",
+      "event_time_utc": "2026-02-11T10:15:07Z",
+      "ingest_time_utc": "2026-02-11T10:16:52Z",
+      "source_file": "data/event_sources/test_source.csv",
+      "source_row": 548,
+      "source_sha256": "7ba71d62d9e1f371ce952eb62ff465ed45f246c83bf13be5b7231ec70ba1e82d",
+      "test_part": "data/events/test/part-002.csv",
+      "temperature_c": "18.31",
+      "median_c": "22.80",
+      "score": "1.514232",
+      "decision": "REJECTED",
+      "reason": "S08 L4T000548 source row 548 verified at 18.31 C, score 1.514232: score is only 0.014232 above the frozen threshold; keep for manual observation under the three-ticket lab cap",
+      "response": "work/review_05.json",
+      "ticket_id": null
+    }
+  ],
+  "checks": {
+    "G05": {
+      "http_status": 400,
+      "decision_outbox_ticket_state_unchanged": true
+    },
+    "G06": {
+      "http_status": 409,
+      "decision_outbox_ticket_state_unchanged": true
+    },
+    "G07": {
+      "dispatch": {
+        "http_status": 200,
+        "result": {
+          "delivered": 0,
+          "receiver_deduplicated": 0
+        }
+      },
+      "decisions": 600,
+      "decision_status_counts": {
+        "RECORDED": 487,
+        "PENDING": 113
+      },
+      "outbox": [],
+      "tickets": [],
+      "paused": false
+    },
+    "G08": {
+      "decisions": 600,
+      "decision_status_counts": {
+        "RECORDED": 487,
+        "PENDING": 108,
+        "REJECTED": 2,
+        "APPROVED": 3
+      },
+      "outbox": [
+        {
+          "id": "53f7d9f38eace65d8cf5a38f8e66e56c9dc905a98d9cfa90fa0a51c349138368",
+          "payload_hash": "ea75de0c67b78d72267d06a18c85b9bab96a809e779cb7f8d94003795299b08d",
+          "status": "PENDING",
+          "ticket_id": null
+        },
+        {
+          "id": "dde210322b5997e81eae081e9aef373a33f1bbc7e4eda5e1bae97145d4ed175b",
+          "payload_hash": "b789e579753f17ec559b51e18156bcd7ca79b9a0d2c307bc08828916eacd8acd",
+          "status": "PENDING",
+          "ticket_id": null
+        },
+        {
+          "id": "f0d7b36c396e864e2ae6114df54f4a5b764a50c0a27624d096df5d028b31a26c",
+          "payload_hash": "a41491bb0fbb6e012a301a37b790f2d3bc786ee2f00acaf538cffe74d868abb4",
+          "status": "PENDING",
+          "ticket_id": null
+        }
+      ],
+      "tickets": [],
+      "paused": false
+    },
+    "G09": {
+      "blocked": {
+        "http_status": 409,
+        "result": {
+          "error": "dispatch paused"
+        }
+      },
+      "decisions": 600,
+      "decision_status_counts": {
+        "RECORDED": 487,
+        "PENDING": 108,
+        "REJECTED": 2,
+        "APPROVED": 3
+      },
+      "outbox": [
+        {
+          "id": "53f7d9f38eace65d8cf5a38f8e66e56c9dc905a98d9cfa90fa0a51c349138368",
+          "payload_hash": "ea75de0c67b78d72267d06a18c85b9bab96a809e779cb7f8d94003795299b08d",
+          "status": "PENDING",
+          "ticket_id": null
+        },
+        {
+          "id": "dde210322b5997e81eae081e9aef373a33f1bbc7e4eda5e1bae97145d4ed175b",
+          "payload_hash": "b789e579753f17ec559b51e18156bcd7ca79b9a0d2c307bc08828916eacd8acd",
+          "status": "PENDING",
+          "ticket_id": null
+        },
+        {
+          "id": "f0d7b36c396e864e2ae6114df54f4a5b764a50c0a27624d096df5d028b31a26c",
+          "payload_hash": "a41491bb0fbb6e012a301a37b790f2d3bc786ee2f00acaf538cffe74d868abb4",
+          "status": "PENDING",
+          "ticket_id": null
+        }
+      ],
+      "tickets": [],
+      "paused": true
+    },
+    "G10": {
+      "failure": {
+        "http_status": 503,
+        "result": {
+          "error": "injected failure after receiver commit, before sender acknowledgement"
+        }
+      },
+      "decisions": 600,
+      "decision_status_counts": {
+        "RECORDED": 487,
+        "PENDING": 108,
+        "REJECTED": 2,
+        "APPROVED": 3
+      },
+      "outbox": [
+        {
+          "id": "53f7d9f38eace65d8cf5a38f8e66e56c9dc905a98d9cfa90fa0a51c349138368",
+          "payload_hash": "ea75de0c67b78d72267d06a18c85b9bab96a809e779cb7f8d94003795299b08d",
+          "status": "PENDING",
+          "ticket_id": null
+        },
+        {
+          "id": "dde210322b5997e81eae081e9aef373a33f1bbc7e4eda5e1bae97145d4ed175b",
+          "payload_hash": "b789e579753f17ec559b51e18156bcd7ca79b9a0d2c307bc08828916eacd8acd",
+          "status": "PENDING",
+          "ticket_id": null
+        },
+        {
+          "id": "f0d7b36c396e864e2ae6114df54f4a5b764a50c0a27624d096df5d028b31a26c",
+          "payload_hash": "a41491bb0fbb6e012a301a37b790f2d3bc786ee2f00acaf538cffe74d868abb4",
+          "status": "PENDING",
+          "ticket_id": null
+        }
+      ],
+      "tickets": [
+        {
+          "created_utc": "2026-11-28T13:19:48.557281+00:00",
+          "id": "53f7d9f38eace65d8cf5a38f8e66e56c9dc905a98d9cfa90fa0a51c349138368",
+          "payload_hash": "ea75de0c67b78d72267d06a18c85b9bab96a809e779cb7f8d94003795299b08d",
+          "ticket_id": "TICKET-53f7d9f38eace65d"
+        }
+      ],
+      "paused": false
+    },
+    "G11": {
+      "recovery": {
+        "http_status": 200,
+        "result": {
+          "delivered": 3,
+          "receiver_deduplicated": 1
+        }
+      },
+      "repeat": {
+        "http_status": 200,
+        "result": {
+          "delivered": 0,
+          "receiver_deduplicated": 0
+        }
+      },
+      "decisions": 600,
+      "decision_status_counts": {
+        "RECORDED": 487,
+        "PENDING": 108,
+        "REJECTED": 2,
+        "DISPATCHED": 3
+      },
+      "outbox": [
+        {
+          "id": "53f7d9f38eace65d8cf5a38f8e66e56c9dc905a98d9cfa90fa0a51c349138368",
+          "payload_hash": "ea75de0c67b78d72267d06a18c85b9bab96a809e779cb7f8d94003795299b08d",
+          "status": "DELIVERED",
+          "ticket_id": "TICKET-53f7d9f38eace65d"
+        },
+        {
+          "id": "dde210322b5997e81eae081e9aef373a33f1bbc7e4eda5e1bae97145d4ed175b",
+          "payload_hash": "b789e579753f17ec559b51e18156bcd7ca79b9a0d2c307bc08828916eacd8acd",
+          "status": "DELIVERED",
+          "ticket_id": "TICKET-dde210322b5997e8"
+        },
+        {
+          "id": "f0d7b36c396e864e2ae6114df54f4a5b764a50c0a27624d096df5d028b31a26c",
+          "payload_hash": "a41491bb0fbb6e012a301a37b790f2d3bc786ee2f00acaf538cffe74d868abb4",
+          "status": "DELIVERED",
+          "ticket_id": "TICKET-f0d7b36c396e864e"
+        }
+      ],
+      "tickets": [
+        {
+          "created_utc": "2026-11-28T13:19:48.557281+00:00",
+          "id": "53f7d9f38eace65d8cf5a38f8e66e56c9dc905a98d9cfa90fa0a51c349138368",
+          "payload_hash": "ea75de0c67b78d72267d06a18c85b9bab96a809e779cb7f8d94003795299b08d",
+          "ticket_id": "TICKET-53f7d9f38eace65d"
+        },
+        {
+          "created_utc": "2026-11-28T13:19:49.391860+00:00",
+          "id": "dde210322b5997e81eae081e9aef373a33f1bbc7e4eda5e1bae97145d4ed175b",
+          "payload_hash": "b789e579753f17ec559b51e18156bcd7ca79b9a0d2c307bc08828916eacd8acd",
+          "ticket_id": "TICKET-dde210322b5997e8"
+        },
+        {
+          "created_utc": "2026-11-28T13:19:49.478476+00:00",
+          "id": "f0d7b36c396e864e2ae6114df54f4a5b764a50c0a27624d096df5d028b31a26c",
+          "payload_hash": "a41491bb0fbb6e012a301a37b790f2d3bc786ee2f00acaf538cffe74d868abb4",
+          "ticket_id": "TICKET-f0d7b36c396e864e"
+        }
+      ],
+      "paused": false
+    }
+  }
+}

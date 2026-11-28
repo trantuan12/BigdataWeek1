@@ -1,0 +1,37 @@
+[
+  {
+    "id": "c2004f68-1214-4abb-b6de-ab532e9316fd",
+    "runId": "7ce22779-d9b7-442c-a351-29244455bafc",
+    "name": null,
+    "timestamp": "2026-11-28T13:19:10.183Z",
+    "batchId": 3,
+    "batchDuration": 24,
+    "numInputRows": 0,
+    "inputRowsPerSecond": 0.0,
+    "processedRowsPerSecond": 0.0,
+    "durationMs": {
+      "latestOffset": 1,
+      "triggerExecution": 23
+    },
+    "stateOperators": [],
+    "sources": [
+      {
+        "description": "FileStreamSource[file:/lab4/data/events/test]",
+        "startOffset": {
+          "logOffset": 2
+        },
+        "endOffset": {
+          "logOffset": 2
+        },
+        "latestOffset": null,
+        "numInputRows": 0,
+        "inputRowsPerSecond": 0.0,
+        "processedRowsPerSecond": 0.0
+      }
+    ],
+    "sink": {
+      "description": "ForeachBatchSink",
+      "numOutputRows": -1
+    }
+  }
+]

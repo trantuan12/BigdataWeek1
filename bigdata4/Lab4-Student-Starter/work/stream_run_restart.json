@@ -1,0 +1,14 @@
+{
+  "runtime": {
+    "mode": "spark",
+    "master": "local[2]",
+    "host": "localhost",
+    "python": "3.11.18",
+    "spark": "4.0.1",
+    "application_id": "local-1795871943877",
+    "query_id": "c2004f68-1214-4abb-b6de-ab532e9316fd",
+    "run_id": "7ce22779-d9b7-442c-a351-29244455bafc",
+    "wall_seconds": 9.606996657999986
+  },
+  "batches": []
+}

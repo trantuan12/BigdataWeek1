@@ -1,0 +1,9 @@
+{
+  "policy_id": "d6f6c09805b027415068f1a747f36ad51b6fdc57d0ebfaf11e40d34fdaa73b85",
+  "team_id": "team-01",
+  "threshold": "1.50",
+  "baseline_sha256": "6e0d43a4e3c5f714ee3eb205d1456b029d64db349837653b54cc5cbe1798351e",
+  "handoff_sha256": "3b239837c46f0b45324ac07ad861251518dfbb4be2ce994c5c2923b122e48f0a",
+  "decision_code_sha256": "aef5159cd84701151d1b07a68451298ea5482dc618442e7e0c581b85c85c03cc",
+  "contract_sha256": "9a5505828f9bbac1fdf76082663a3c85f34281b27b02d8ebfa3bdf681abe6f2f"
+}

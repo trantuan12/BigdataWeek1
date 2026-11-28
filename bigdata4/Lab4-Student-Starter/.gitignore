@@ -1,0 +1,26 @@
+# Lab 4 Sandbox secrets, tokens, and SQLite databases (CRITICAL: never commit)
+**/work/sandbox/
+*.token
+*.sqlite
+*.sqlite3
+*.db
+
+# Spark Streaming checkpoints & runtime artifacts
+**/work/checkpoint-*/
+spark-warehouse/
+metastore_db/
+derby.log
+
+# Python & Jupyter
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# Submission archives
+*.zip
+
+# Private Lab notes and study guides
+_project_memory/

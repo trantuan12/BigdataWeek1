@@ -3,11 +3,11 @@ G01,Invalid credential,401 and no business-state mutation,,
 G02,Analyst review attempt,403 with no approval,,
 G03,Self-approval despite overlapping role,403 with no approval,,
 G04,Changed decision payload,409 with no altered decision,,
-G05,Short review reason,400 and still pending,,
-G06,Review NORMAL or HOLD,409 and no outbox,,
-G07,Dispatch before approval,zero tickets,,
-G08,Three approvals and two rejections,three outbox entries and two rejected,,
-G09,Pause then dispatch,409 and zero new effects,,
-G10,Fault after receiver commit,503 with one ticket and sender still pending,,
-G11,Retry and another dispatch,three distinct tickets then zero new effects,,
+G05,Short review reason,400 and still pending,"HTTP 400. Decision, outbox and ticket state unchanged.",work/G05.json
+G06,Review NORMAL or HOLD,409 and no outbox,"HTTP 409. Decision, outbox and ticket state unchanged.",work/G06.json
+G07,Dispatch before approval,zero tickets,"HTTP 200. Zero deliveries, zero outbox entries and zero tickets.",work/before_approval.json
+G08,Three approvals and two rejections,three outbox entries and two rejected,"Three independent approvals, two rejections, three pending outbox jobs and zero tickets.",work/role_d/runtime_verification.json
+G09,Pause then dispatch,409 and zero new effects,HTTP 409 while paused. Three pending outbox jobs and zero tickets.,work/blocked.json
+G10,Fault after receiver commit,503 with one ticket and sender still pending,HTTP 503. Receiver committed one ticket and sender retained three pending jobs.,work/role_d/runtime_verification.json
+G11,Retry and another dispatch,three distinct tickets then zero new effects,Retry delivered three jobs with one deduplication. Repeat delivered zero. Three distinct tickets remained.,work/role_d/runtime_verification.json
 G12,Edit truncate or rehash audit copies,external-anchor verification rejects mutations,,

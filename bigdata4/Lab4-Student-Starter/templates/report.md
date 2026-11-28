@@ -1,10 +1,9 @@
 # Lab 4 group report — maximum four pages excluding machine evidence
 ## 1. Identity and mode
-Team, members, approved Lab 3 release or declared fallback; hashes, table/version
-binding and history cutoff; Spark or explicit functional fallback.
+The local run used team `team-01` with the declared course-fallback Lab 3 export. The manifest verified all 15 input hashes. Both historical timestamps precede 2026-02-09 00:00 UTC. The 9,710 Silver rows cover 20 sensors. See [input verification](../work/input_check.json) and [handoff](../work/handoff.json) for hashes and provenance. All streaming controls ran on Spark 4.0.1 with `local[2]` inside Docker.
 ## 2. Policy selection
 
-TV3 (Lê Toàn) calibrated on the 600 Validation observations for 2026-02-10 with `team-01`, the local profile's ID. The preliminary run used the verified course-fallback Silver fixture and an independent reference baseline over 9,710 historical rows for 20 sensors. The selected threshold is **1.50** on this baseline. The team must rerun calibration on the integrated decision code before initializing the sandbox and recording the policy lock.
+TV3 (Lê Toàn) calibrated on the 600 Validation observations for 2026-02-10 with `team-01`, the local profile's ID. The preliminary run used the verified course-fallback Silver fixture and an independent reference baseline over 9,710 historical rows for 20 sensors. The selected threshold is **1.50** on this baseline. The integrated calibration reproduced those results before the sandbox initialized. The SHA-256 of the integrated decision file matches both [the policy](../work/candidate_policy.json) and [the lock receipt](../work/lock_receipt.json).
 
 | Threshold or comparator | TP | FP | TN | FN | HOLD | Eligible Recall | End-to-End Recall | Cost units |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -18,17 +17,27 @@ TV3 (Lê Toàn) calibrated on the 600 Validation observations for 2026-02-10 wit
 
 At `1.50`, precision is `85/117` (72.65%), F1 is `170/203` (83.74%), and coverage is `580/600` (96.67%). All 20 held observations arrived more than 900 seconds late. Four were labeled positive, so Eligible Recall is `85/86` and End-to-End Recall is `85/90`. Ratios with a zero denominator are undefined. The proxy charges `50 × FN + 10 × FP + 2 × alerts + 10 × HOLD`, which yields 804 units (80.4) at `1.50`. Compared with `2.00`, three fewer false negatives save 150 units, while nine extra false positives and twelve extra reviews add 114 units. The fixed-grid tie-break is fewer FN, fewer FP, then higher threshold. The run used Validation labels for selection.
 ## 3. Replay and review
-First/restart/fresh-checkpoint evidence; semantic key fields; five selected alerts;
-three independent approvals and two rejections, with record-specific reasons.
+The semantic key hashes the team ID, source object, integer row number, source SHA-256, record ID, and policy ID. The [initial run](../work/stream_run_first.json) inserted 600 decisions. The [restart](../work/stream_run_restart.json) read zero rows, and the [fresh-checkpoint replay](../work/stream_run_replay.json) replayed 600 decisions. The ledger held 600 distinct decisions after each run.
+
+| Test record | Sensor | Temperature (C) | Score | Review |
+| --- | --- | ---: | ---: | --- |
+| L4T000461 | S01 | 5.81 | 5.493727 | APPROVED |
+| L4T000231 | S11 | 38.72 | 5.267773 | APPROVED |
+| L4T000217 | S17 | 38.55 | 5.008094 | APPROVED |
+| L4T000340 | S20 | 26.46 | 1.504114 | REJECTED |
+| L4T000548 | S08 | 18.31 | 1.514232 | REJECTED |
+
+Member D checked each record against the original CSV row and its SHA-256 before using the independent reviewer identity. The three approvals prioritized one cold drop and two hot spikes across three sensors. The two lowest alert scores were assigned to manual observation within the three-ticket lab exercise. [Source checks and review reasons](../work/role_d/runtime_verification.json)
 ## 4. Failure and accountability
-Before/after control/outbox/receiver states. Explain the commit/acknowledgement
-window, why retry does not add a fourth ticket, and why PAUSE is not undo.
+Reviewer probes returned 400 for a short reason and 409 for a non-alert. Before approval, dispatch delivered zero tickets. The three approvals created three pending outbox jobs, and paused dispatch returned HTTP 409 with zero effects. After resuming, the injected HTTP 503 left one committed receiver ticket and three pending jobs. A retry marked all three jobs delivered, reused the committed ticket once by its action key, and left exactly three distinct tickets. The next dispatch delivered zero. [Checked state transitions](../work/role_d/runtime_verification.json)
+
+The sender writes approval and its outbox job in one transaction. The receiver commits its ticket separately, so an acknowledgement can fail after that commit. The receiver uses the same action key on retry to reuse the ticket. Pause blocks new dispatch work and leaves committed tickets in place.
 ## 5. Dashboard and limitations
-Historical Gold context, actual sample counts/timings, policy metrics, test metrics
-only when independently supplied, anchored audit and source-to-ticket trace.
-Explain bounded driver collection, synthetic-label limits and missing HA evidence.
+This run used bounded batches and a single-machine Spark runtime. Test drove the action workflow, and the Validation results cover synthetic anomaly labels. [Final snapshot](../work/final_snapshot.json) and [anchor](../work/ta_anchor.json) are available for Member E. The dashboard and audit challenges are pending. The group can refresh both artifacts after the remaining governance probes.
 ## 6. Individual contributions and assistance
 Link authored code/commands and cross-checks. Record external/AI help and how each
 member independently verified the result. Never include credentials.
 
-TV3 used Codex to implement `score_event` and `evaluate`, write boundary tests, and run the preliminary calibration. Seven TV3 regression tests and all six public T2 tests passed. A separate calculation using rational arithmetic reproduced the 600 selected-policy scores/routes and all 17 metrics for each of the seven policies. The repository's two public semantic-key tests require TV4's implementation. TV3's personal live or recorded demo is pending.
+TV3 used AI assistance to implement `score_event` and `evaluate`, write boundary tests, and run the preliminary calibration. Seven TV3 regression tests and all six public T2 tests passed. A separate calculation using rational arithmetic reproduced the 600 selected-policy scores/routes and all 17 metrics for each of the seven policies. The two public semantic-key tests also passed after integration. TV3's personal live or recorded demo is pending.
+
+Member D (24022463 Đàm Quang Tiến) delivered the semantic key and verified G05 through G11 on the sandbox server. AI assistance supported implementation and execution. The group can reproduce the results using the recorded CLI responses and compare the five source rows with the recorded review reasons. The personal live or recorded demonstration is pending. [Demo outline](../work/role_d/DEMO.md)

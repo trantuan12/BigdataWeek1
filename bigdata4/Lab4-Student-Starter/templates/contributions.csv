@@ -1,6 +1,6 @@
 member,technical_role,code_commit_or_hash,evidence_path,cross_check,individual_demo
 A,Input integrity and producer/stream operation,,,,
-B,Baseline and cutoff verification,,,,
+B,Baseline and cutoff verification,cdadec593b068190b3ab86af55aa4622e6c9bb194109b2b9e0d224fd02f50568,work/baseline.json|individual/tv2/role_b_check.json|tests/test_role_b.py,"Independent Fraction re-implementation matches all 20 sensors; 9 leakage/refusal mutations raise ValueError; Gold weighted site means re-derived from 9,710 Silver rows",individual/tv2/README.md (demo outline)
 C,Scoring metrics and validation selection,839e932af254dc5f5bbd0161e872c4d7c3353f7a8c943bfdd700cab3f93f2573,individual/tv3/validation_report.json,Independent rational-arithmetic check of 600 predictions and 17 metrics for each of seven policies,individual/tv3/README.md (demo outline)
 D,Semantic key independent review and recovery,,,,
 E,Audit verification and dashboard,,,,

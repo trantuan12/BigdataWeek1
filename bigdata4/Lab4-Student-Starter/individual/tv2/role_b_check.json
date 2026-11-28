@@ -1,0 +1,180 @@
+{
+  "checker": "individual/tv2/check_role_b.py",
+  "member": "Le Ngoc Minh Cuong (24022277, TV2 / Role B)",
+  "role": "B",
+  "checks": {
+    "B1_trusted_manifest": {
+      "files_verified": 15,
+      "pass": true
+    },
+    "B2_silver_population": {
+      "handoff_mode": "course-fallback",
+      "rows": 9710,
+      "duplicate_record_ids": 0,
+      "rows_event_ge_cutoff": 0,
+      "rows_ingest_ge_cutoff": 0,
+      "rows_out_of_range": 0,
+      "historical_late_rows_retained": 220,
+      "max_event_time_utc": "2026-02-06T01:40:00Z",
+      "max_ingest_time_utc": "2026-02-06T01:41:00Z",
+      "pass": true
+    },
+    "B3_independent_recompute": {
+      "sensors": 20,
+      "all_S01_S20": true,
+      "total_n": 9710,
+      "min_n": 485,
+      "max_n": 486,
+      "floor_applied_sensors": [],
+      "group_matches_fraction_reference": true,
+      "tv2_matches_fraction_reference": true,
+      "tv2_matches_frozen_group_impl": true,
+      "baseline_sha256": "6e0d43a4e3c5f714ee3eb205d1456b029d64db349837653b54cc5cbe1798351e",
+      "pass": true
+    },
+    "B4_cli_baseline_json": {
+      "work_baseline_identical": true,
+      "tv3_reference_identical": true,
+      "pass": true
+    },
+    "B5_leakage_mutations": {
+      "cases": {
+        "late_arrival_ingest_after_cutoff": {
+          "tv2_raised": "ValueError",
+          "group_raised": "ValueError",
+          "message": "MUT1: ingest_time_utc is not before the fit cutoff (leakage)",
+          "pass": true
+        },
+        "event_at_cutoff": {
+          "tv2_raised": "ValueError",
+          "group_raised": "ValueError",
+          "message": "MUT2: event_time_utc is not before the fit cutoff",
+          "pass": true
+        },
+        "ingest_exactly_at_cutoff": {
+          "tv2_raised": "ValueError",
+          "group_raised": "ValueError",
+          "message": "MUT3: ingest_time_utc is not before the fit cutoff (leakage)",
+          "pass": true
+        },
+        "duplicate_record_id": {
+          "tv2_raised": "ValueError",
+          "group_raised": "ValueError",
+          "message": "duplicate record_id: 'R000381'",
+          "pass": true
+        },
+        "nan_temperature": {
+          "tv2_raised": "ValueError",
+          "group_raised": "ValueError",
+          "message": "MUT4: non-finite temperature_c 'NaN'",
+          "pass": true
+        },
+        "inf_temperature": {
+          "tv2_raised": "ValueError",
+          "group_raised": "ValueError",
+          "message": "MUT5: non-finite temperature_c 'Infinity'",
+          "pass": true
+        },
+        "above_60": {
+          "tv2_raised": "ValueError",
+          "group_raised": "ValueError",
+          "message": "MUT6: temperature_c 60.01 outside [-30.00, 60.00]",
+          "pass": true
+        },
+        "below_minus_30": {
+          "tv2_raised": "ValueError",
+          "group_raised": "ValueError",
+          "message": "MUT7: temperature_c -30.01 outside [-30.00, 60.00]",
+          "pass": true
+        },
+        "naive_timestamp_without_offset": {
+          "tv2_raised": "ValueError",
+          "group_raised": "ValueError",
+          "message": "MUT8.event_time_utc: timestamp must include a UTC offset",
+          "pass": true
+        },
+        "historical_late_before_cutoff_retained": {
+          "sensor": "S01",
+          "n_before": 486,
+          "n_after_tv2": 487,
+          "n_after_group": 487,
+          "pass": true
+        }
+      },
+      "pass": true
+    },
+    "B6_gold_weighted_site_means": {
+      "gold_rows": 20,
+      "gold_total_observations": 9710,
+      "formula": "site_mean = sum(sum_temperature_c) / sum(n_observations)  (never mean of daily means)",
+      "gold_day_rows_not_matching_silver": [],
+      "sites": {
+        "zone-1": {
+          "gold_days": 5,
+          "n_observations": 2430,
+          "sum_temperature_c": "54219.00",
+          "weighted_mean_c": "22.312346",
+          "unweighted_mean_of_daily_means_c": "22.126069",
+          "difference_c": "-0.186276",
+          "dashboard_4dp": "22.3123",
+          "silver_n": 2430,
+          "silver_mean_c": "22.312346",
+          "n_late": 55,
+          "silver_n_late": 55,
+          "matches_silver": true
+        },
+        "zone-2": {
+          "gold_days": 5,
+          "n_observations": 2430,
+          "sum_temperature_c": "55437.00",
+          "weighted_mean_c": "22.813580",
+          "unweighted_mean_of_daily_means_c": "22.588629",
+          "difference_c": "-0.224951",
+          "dashboard_4dp": "22.8136",
+          "silver_n": 2430,
+          "silver_mean_c": "22.813580",
+          "n_late": 55,
+          "silver_n_late": 55,
+          "matches_silver": true
+        },
+        "zone-3": {
+          "gold_days": 5,
+          "n_observations": 2425,
+          "sum_temperature_c": "56534.50",
+          "weighted_mean_c": "23.313196",
+          "unweighted_mean_of_daily_means_c": "22.934869",
+          "difference_c": "-0.378327",
+          "dashboard_4dp": "23.3132",
+          "silver_n": 2425,
+          "silver_mean_c": "23.313196",
+          "n_late": 55,
+          "silver_n_late": 55,
+          "matches_silver": true
+        },
+        "zone-4": {
+          "gold_days": 5,
+          "n_observations": 2425,
+          "sum_temperature_c": "56740.00",
+          "weighted_mean_c": "23.397938",
+          "unweighted_mean_of_daily_means_c": "23.059857",
+          "difference_c": "-0.338081",
+          "dashboard_4dp": "23.3979",
+          "silver_n": 2425,
+          "silver_mean_c": "23.397938",
+          "n_late": 55,
+          "silver_n_late": 55,
+          "matches_silver": true
+        }
+      },
+      "pass": true
+    }
+  },
+  "inputs": {
+    "silver_sha256": "d0e76f8b3525282d09c71a2e813ec91abcad2440f6f3eeaf8b7cbc55d922162a",
+    "gold_sha256": "095c9b84ddcb2426f2a5cbbd7d46b0a35c579c7c609daba6021a7295cf5be8b4",
+    "decision_impl_sha256": "aef5159cd84701151d1b07a68451298ea5482dc618442e7e0c581b85c85c03cc",
+    "fit_baseline_tv2_sha256": "cdadec593b068190b3ab86af55aa4622e6c9bb194109b2b9e0d224fd02f50568",
+    "contract_sha256": "9a5505828f9bbac1fdf76082663a3c85f34281b27b02d8ebfa3bdf681abe6f2f"
+  },
+  "all_pass": true
+}

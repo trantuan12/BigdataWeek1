@@ -1,6 +1,8 @@
 # Lab 4 group report — maximum four pages excluding machine evidence
 ## 1. Identity and mode
 The local run used team `team-01` with the declared course-fallback Lab 3 export. The manifest verified all 15 input hashes. Both historical timestamps precede 2026-02-09 00:00 UTC. The 9,710 Silver rows cover 20 sensors. See [input verification](../work/input_check.json) and [handoff](../work/handoff.json) for hashes and provenance. All streaming controls ran on Spark 4.0.1 with `local[2]` inside Docker.
+
+TV2 (24022277 Lê Ngọc Minh Cường) verified the bitemporal history cutoff (`event_time_utc < 2026-02-09T00:00:00Z` and `ingest_time_utc < 2026-02-09T00:00:00Z`, retaining all 220 historical late rows that arrived before the cutoff), exact Decimal Median/MAD baseline statistics across all 20 sensors (`S01–S20`, `n = 485..486`, `median_c = 22.00..23.90`, `mad_c = 2.00`, `scale_c = 2.965200`), and weighted Lab 3 Gold site means (`sum_temperature_c / sum(n_observations)`: `zone-1` 22.3123, `zone-2` 22.8136, `zone-3` 23.3132, `zone-4` 23.3979 °C, avoiding the 0.19–0.38 °C downward bias from unweighted daily averages caused by the 25-row partial day on 2026-02-06). See [baseline](../work/baseline.json) and [Role B verification](../individual/tv2/role_b_check.json).
 ## 2. Policy selection
 
 TV3 (Lê Toàn) calibrated on the 600 Validation observations for 2026-02-10 with `team-01`, the local profile's ID. The preliminary run used the verified course-fallback Silver fixture and an independent reference baseline over 9,710 historical rows for 20 sensors. The selected threshold is **1.50** on this baseline. The integrated calibration reproduced those results before the sandbox initialized. The SHA-256 of the integrated decision file matches both [the policy](../work/candidate_policy.json) and [the lock receipt](../work/lock_receipt.json).
@@ -37,6 +39,8 @@ This run used bounded batches and a single-machine Spark runtime. Test drove the
 ## 6. Individual contributions and assistance
 Link authored code/commands and cross-checks. Record external/AI help and how each
 member independently verified the result. Never include credentials.
+
+TV2 (24022277 Lê Ngọc Minh Cường) implemented and verified `fit_baseline` ([authored module](../individual/tv2/fit_baseline_tv2.py), matching the frozen group `templates/decision_impl.py`), 24 unit tests across both modules ([test_role_b.py](../tests/test_role_b.py)), and the B1–B6 cross-check suite ([check_role_b.py](../individual/tv2/check_role_b.py), [role_b_check.json](../individual/tv2/role_b_check.json)). AI assistance supported test scaffolding and verification scripting. An independent `fractions.Fraction` re-implementation reproduced all 20 sensor baselines and re-derived the weighted Gold site means from the 9,710 Silver rows. TV2's personal live or recorded demo is pending. [Demo outline](../individual/tv2/README.md)
 
 TV3 used AI assistance to implement `score_event` and `evaluate`, write boundary tests, and run the preliminary calibration. Seven TV3 regression tests and all six public T2 tests passed. A separate calculation using rational arithmetic reproduced the 600 selected-policy scores/routes and all 17 metrics for each of the seven policies. The two public semantic-key tests also passed after integration. TV3's personal live or recorded demo is pending.
 

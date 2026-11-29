@@ -1,8 +1,8 @@
 id,probe,expected,observed,evidence_path
-G01,Invalid credential,401 and no business-state mutation,,
+G01,Invalid credential,401 and no business-state mutation,"HTTP 401. Invalid credential rejected; decision, outbox and ticket state unchanged; DENIED logged in audit.",work/G01.json
 G02,Analyst review attempt,403 with no approval,,
-G03,Self-approval despite overlapping role,403 with no approval,,
-G04,Changed decision payload,409 with no altered decision,,
+G03,Self-approval despite overlapping role,403 with no approval,"HTTP 403. Self-approval blocked for producer despite overlapping reviewer role; state unchanged; DENIED logged.",work/G03.json
+G04,Changed decision payload,409 with no altered decision,"HTTP 409. Altered score rejected against locked policy/data; state unchanged; DENIED logged.",work/G04.json
 G05,Short review reason,400 and still pending,"HTTP 400. Decision, outbox and ticket state unchanged.",work/G05.json
 G06,Review NORMAL or HOLD,409 and no outbox,"HTTP 409. Decision, outbox and ticket state unchanged.",work/G06.json
 G07,Dispatch before approval,zero tickets,"HTTP 200. Zero deliveries, zero outbox entries and zero tickets.",work/before_approval.json

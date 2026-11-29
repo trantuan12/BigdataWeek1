@@ -1,0 +1,15 @@
+{
+  "probe": "viewer-review",
+  "expected": 403,
+  "observed": 403,
+  "expected_error": "role required: reviewer",
+  "passed": true,
+  "response": {
+    "error": "role required: reviewer"
+  },
+  "scope": "isolated integration check using the real HTTP handler without a TCP connection",
+  "decision_status_before": "PENDING",
+  "decision_status_after": "PENDING",
+  "outbox_and_tickets_unchanged": true,
+  "audit_entry_added": "DENIED"
+}

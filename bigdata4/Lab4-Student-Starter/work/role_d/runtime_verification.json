@@ -227,7 +227,7 @@
       ],
       "tickets": [
         {
-          "created_utc": "2026-11-28T13:19:48.557281+00:00",
+          "created_utc": "2026-11-29T15:08:14.104613+00:00",
           "id": "53f7d9f38eace65d8cf5a38f8e66e56c9dc905a98d9cfa90fa0a51c349138368",
           "payload_hash": "ea75de0c67b78d72267d06a18c85b9bab96a809e779cb7f8d94003795299b08d",
           "ticket_id": "TICKET-53f7d9f38eace65d"
@@ -279,19 +279,19 @@
       ],
       "tickets": [
         {
-          "created_utc": "2026-11-28T13:19:48.557281+00:00",
+          "created_utc": "2026-11-29T15:08:14.104613+00:00",
           "id": "53f7d9f38eace65d8cf5a38f8e66e56c9dc905a98d9cfa90fa0a51c349138368",
           "payload_hash": "ea75de0c67b78d72267d06a18c85b9bab96a809e779cb7f8d94003795299b08d",
           "ticket_id": "TICKET-53f7d9f38eace65d"
         },
         {
-          "created_utc": "2026-11-28T13:19:49.391860+00:00",
+          "created_utc": "2026-11-29T15:08:14.994482+00:00",
           "id": "dde210322b5997e81eae081e9aef373a33f1bbc7e4eda5e1bae97145d4ed175b",
           "payload_hash": "b789e579753f17ec559b51e18156bcd7ca79b9a0d2c307bc08828916eacd8acd",
           "ticket_id": "TICKET-dde210322b5997e8"
         },
         {
-          "created_utc": "2026-11-28T13:19:49.478476+00:00",
+          "created_utc": "2026-11-29T15:08:15.117273+00:00",
           "id": "f0d7b36c396e864e2ae6114df54f4a5b764a50c0a27624d096df5d028b31a26c",
           "payload_hash": "a41491bb0fbb6e012a301a37b790f2d3bc786ee2f00acaf538cffe74d868abb4",
           "ticket_id": "TICKET-f0d7b36c396e864e"
@@ -299,5 +299,20 @@
       ],
       "paused": false
     }
+  },
+  "run_evidence": {
+    "initial_audit_count": 659,
+    "initial_audit_tail": "f878600f99c08608a89c1b1446320d03555dafb88afc6ec6d7819566a5a826eb",
+    "final_anchor": {
+      "count": 670,
+      "last_hash": "2e6e24a041c0ef93efcf072fde007b2fe79916984d4f586f3d794b4360721852"
+    },
+    "first_audit_time_utc": "2026-11-29T10:43:07.496255+00:00",
+    "last_audit_time_utc": "2026-11-29T15:08:15.188718+00:00",
+    "new_dispatch_audit_sequences": [
+      668,
+      669,
+      670
+    ]
   }
 }

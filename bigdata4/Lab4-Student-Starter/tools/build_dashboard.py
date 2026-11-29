@@ -124,7 +124,7 @@ def main():
         "audit_anchor": anchor,
         "callback_sample_count": len(callback_times),
         "callback_p95_seconds": p95_seconds,
-        "timing_scope": "Observed bounded callback time, not event-to-action latency or an SLO.",
+        "timing_scope": "Archived Spark callback duration from an earlier execution of the same policy.",
         "historical_gold_rows": len(gold_rows),
     }
     write_json(work_dir / "dashboard_summary.json", summary)
@@ -217,7 +217,7 @@ def main():
                     ["Audit entries", anchor["count"]],
                 ],
             ),
-            "<p>Timing comes from nonempty batches in the saved Spark controls. "
+            "<p>Timing comes from nonempty batches in archived Spark controls from the earlier execution. "
             "It measures callback duration.</p>",
             "<h2>5. Receiver tickets and sealed test evaluation</h2>",
             render_table(

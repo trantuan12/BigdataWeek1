@@ -14,11 +14,11 @@
   "receiver_tickets": 3,
   "audit_ok": true,
   "audit_anchor": {
-    "count": 617,
-    "last_hash": "ea764b88179b8966d2c1d025138d822264987f58617e3f1740ad638e27b3c903"
+    "count": 670,
+    "last_hash": "2e6e24a041c0ef93efcf072fde007b2fe79916984d4f586f3d794b4360721852"
   },
   "callback_sample_count": 6,
   "callback_p95_seconds": 1.0568517560000146,
-  "timing_scope": "Observed bounded callback time, not event-to-action latency or an SLO.",
+  "timing_scope": "Archived Spark callback duration from an earlier execution of the same policy.",
   "historical_gold_rows": 20
 }

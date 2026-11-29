@@ -1,6 +1,6 @@
 id,probe,expected,observed,evidence_path
 G01,Invalid credential,401 and no business-state mutation,"HTTP 401. Invalid credential rejected; decision, outbox and ticket state unchanged; DENIED logged in audit.",work/G01.json
-G02,Analyst review attempt,403 with no approval,,
+G02,Analyst review attempt,403 with no approval,"HTTP 403 for the reader-only analyst. Decisions, outbox and tickets unchanged. Isolated sandbox logged one DENIED entry.",work/G02.json
 G03,Self-approval despite overlapping role,403 with no approval,"HTTP 403. Self-approval blocked for producer despite overlapping reviewer role; state unchanged; DENIED logged.",work/G03.json
 G04,Changed decision payload,409 with no altered decision,"HTTP 409. Altered score rejected against locked policy/data; state unchanged; DENIED logged.",work/G04.json
 G05,Short review reason,400 and still pending,"HTTP 400. Decision, outbox and ticket state unchanged.",work/G05.json
@@ -10,4 +10,4 @@ G08,Three approvals and two rejections,three outbox entries and two rejected,"Th
 G09,Pause then dispatch,409 and zero new effects,HTTP 409 while paused. Three pending outbox jobs and zero tickets.,work/blocked.json
 G10,Fault after receiver commit,503 with one ticket and sender still pending,HTTP 503. Receiver committed one ticket and sender retained three pending jobs.,work/role_d/runtime_verification.json
 G11,Retry and another dispatch,three distinct tickets then zero new effects,Retry delivered three jobs with one deduplication. Repeat delivered zero. Three distinct tickets remained.,work/role_d/runtime_verification.json
-G12,Edit truncate or rehash audit copies,external-anchor verification rejects mutations,,
+G12,Edit truncate or rehash audit copies,external-anchor verification rejects mutations,"4/4 passed. Original accepted. Edited, truncated and rehashed copies rejected against the saved 617-entry anchor.",work/audit_challenge.json

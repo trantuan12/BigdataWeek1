@@ -59,6 +59,71 @@ REQUIRED_WORK = [
 ]
 
 
+STARTER_FILES = (
+    ".gitattributes",
+    ".gitignore",
+    "README.md",
+    "SETUP_FROM_SCRATCH.md",
+    "RUN_GUIDE.md",
+    "requirements.txt",
+    "config/local.json",
+)
+SUBMISSION_DIRECTORIES = (
+    "data",
+    "individual",
+    "manifests",
+    "notebooks",
+    "schemas",
+    "src",
+    "tests",
+    "tools",
+    "work",
+)
+PRIVATE_DIRECTORIES = {
+    "__pycache__", "_project_memory", "metastore_db", "private", "sandbox", "spark-warehouse",
+    "tokens", "venv",
+}
+PRIVATE_FILES = {
+    ".ds_store", "credentials.json", "derby.log", "service_config.json", "thumbs.db",
+}
+PRIVATE_SUFFIXES = {
+    ".db", ".db-journal", ".db-shm", ".db-wal", ".env", ".key", ".kubeconfig", ".p12", ".pem",
+    ".pfx", ".pyc", ".pyo", ".sqlite", ".sqlite-journal", ".sqlite-shm", ".sqlite-wal", ".sqlite3",
+    ".sqlite3-journal", ".sqlite3-shm", ".sqlite3-wal", ".token", ".zip",
+}
+
+
+def submission_files(root, out_zip):
+    """Keep the Portal layout and include public inputs, code, and linked evidence."""
+    root = root.resolve()
+    output = out_zip.resolve()
+    paths = [root / rel for rel in (*REQUIRED_TEMPLATES, *STARTER_FILES)]
+    for directory in SUBMISSION_DIRECTORIES:
+        paths.extend(sorted((root / directory).rglob("*")))
+
+    for path in paths:
+        if not path.is_file() or path.is_symlink():
+            continue
+        resolved = path.resolve()
+        if resolved == output or not resolved.is_relative_to(root):
+            continue
+        relative = path.relative_to(root)
+        directories = [part.lower() for part in relative.parts[:-1]]
+        if any(
+            part in PRIVATE_DIRECTORIES or part.startswith((".", "checkpoint"))
+            for part in directories
+        ):
+            continue
+        name = path.name.lower()
+        if (
+            name.startswith((".env", "kubeconfig"))
+            or name in PRIVATE_FILES
+            or any(suffix.lower() in PRIVATE_SUFFIXES for suffix in path.suffixes)
+        ):
+            continue
+        yield path, relative.as_posix()
+
+
 def main():
     parser = argparse.ArgumentParser(
         description="Validate and package Lab 4 submission ZIP for Portal upload."
@@ -151,26 +216,10 @@ def main():
         )
 
     out_zip = Path(args.out) if args.out else (root / f"Lab4_Submission_{args.team}.zip")
-    included = []
+    included = list(submission_files(root, out_zip))
     with zipfile.ZipFile(out_zip, "w", compression=zipfile.ZIP_DEFLATED) as zf:
-        for rel in REQUIRED_TEMPLATES:
-            zf.write(root / rel, rel)
-            included.append(rel)
-        for work_file in sorted((root / "work").rglob("*")):
-            if not work_file.is_file():
-                continue
-            rel_parts = work_file.relative_to(root).parts
-            if (
-                "sandbox" in rel_parts
-                or any(part.startswith("checkpoint") for part in rel_parts)
-                or "__pycache__" in rel_parts
-            ):
-                continue
-            if work_file.suffix in (".token", ".sqlite", ".db", ".pyc"):
-                continue
-            arcname = work_file.relative_to(root).as_posix()
-            zf.write(work_file, arcname)
-            included.append(arcname)
+        for path, arcname in included:
+            zf.write(path, arcname)
 
     print(f"Created clean Portal submission package: {out_zip} ({len(included)} files)")
     print("Excluded work/sandbox/ (tokens & SQLite DBs) and work/checkpoint-* automatically.")

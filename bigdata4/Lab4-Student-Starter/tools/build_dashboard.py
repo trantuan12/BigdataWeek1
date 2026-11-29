@@ -16,12 +16,15 @@ from common import canonical, digest, load_impl, read_json, write_json
 
 def render_table(headers: list, rows: list[list]) -> str:
     esc = lambda val: html.escape(str(val))
-    header_html = "".join(f"<th>{esc(col)}</th>" for col in headers)
+    header_html = "".join(f'<th scope="col">{esc(col)}</th>' for col in headers)
     body_html = "".join(
         "<tr>" + "".join(f"<td>{esc(cell)}</td>" for cell in row) + "</tr>"
         for row in rows
     )
-    return f"<table><tr>{header_html}</tr>{body_html}</table>"
+    return (
+        f'<div class="table-scroll"><table><thead><tr>{header_html}</tr></thead>'
+        f"<tbody>{body_html}</tbody></table></div>"
+    )
 
 
 def main():
@@ -33,6 +36,7 @@ def main():
     args = parser.parse_args()
 
     start_utc = datetime.now(timezone.utc).isoformat()
+    root = Path(__file__).resolve().parents[1]
     work_dir = Path(args.work)
 
     raw_snap = read_json(args.snapshot)
@@ -52,7 +56,8 @@ def main():
     if snapshot["policy_id"] != policy["policy_id"]:
         raise ValueError("snapshot/policy mismatch")
 
-    expected_gold = read_json(Path(__file__).resolve().parents[1] / "data/upstream/gold_lab3.json")
+    gold_path = root / "data/upstream/gold_lab3.json"
+    expected_gold = read_json(gold_path)
     if digest(sorted(gold_rows, key=lambda r: (r["site"], r["event_date"]))) != digest(
         sorted(expected_gold, key=lambda r: (r["site"], r["event_date"]))
     ):
@@ -68,6 +73,30 @@ def main():
 
     routes = Counter(d["payload"]["route"] for d in snapshot["decisions"])
     statuses = Counter(d["status"] for d in snapshot["decisions"])
+    tickets = {ticket["id"]: ticket for ticket in snapshot["tickets"]}
+    review_audit = {
+        (entry["object_id"], entry["action"]): entry["seq"]
+        for entry in snapshot["audit"]
+        if entry["action"] in ("APPROVED", "REJECTED", "DISPATCHED")
+    }
+    trace_rows = []
+    for item in snapshot["decisions"]:
+        if item["status"] not in ("DISPATCHED", "REJECTED"):
+            continue
+        decision_id = item["id"]
+        payload = item["payload"]
+        event = payload["event"]
+        ticket = tickets.get(decision_id)
+        actions = ("APPROVED", "DISPATCHED") if ticket else ("REJECTED",)
+        sequences = [f"{action} #{review_audit[(decision_id, action)]}" for action in actions]
+        trace_rows.append(
+            [
+                event["record_id"], event["sensor_id"],
+                f"{event['source_object']} · row {event['source_row']}",
+                decision_id, payload["score"], f"{item['proposer']} → {item['reviewer']}",
+                ticket["ticket_id"] if ticket else "—", ", ".join(sequences),
+            ]
+        )
     stream_files = sorted(work_dir.glob("stream_run_*.json"))
 
     callback_times = []
@@ -102,13 +131,17 @@ def main():
 
     esc = lambda val: html.escape(str(val))
     html_parts = [
-        '<!doctype html><meta charset="utf-8"><title>Lab 4 Decision Support</title>',
+        '<!doctype html><html lang="en"><meta charset="utf-8">'
+        '<meta name="viewport" content="width=device-width, initial-scale=1">'
+        '<title>Lab 4 Decision Support</title>',
         (
             "<style>"
             "body{font:16px system-ui;max-width:1100px;margin:40px auto;padding:0 20px;color:#17344a}"
             "h1,h2{color:#12536d}"
-            "table{border-collapse:collapse;width:100%;margin:20px 0}"
-            "th,td{padding:9px;border-bottom:1px solid #cdd9df;text-align:left}"
+            ".table-scroll{overflow-x:auto;margin:20px 0}"
+            "table{border-collapse:collapse;width:100%}"
+            "table:has(th:nth-child(6)){min-width:660px}"
+            "th,td{padding:9px;border-bottom:1px solid #cdd9df;text-align:left;overflow-wrap:anywhere}"
             "th{background:#eaf3f5}"
             ".bar{height:14px;display:block;background:#267f96}"
             "code{overflow-wrap:anywhere}"
@@ -118,6 +151,8 @@ def main():
             "<h1>Decision Support & Data-Driven Action</h1>"
             "<p>Sandbox inspection only. Synthetic outcomes are not real fault ground truth.</p>"
             f"<p>Locked policy: <code>{esc(policy['policy_id'])}</code></p>"
+            '<p><a href="dashboard_summary.json">Dashboard summary</a> · '
+            '<a href="lineage_dashboard.jsonl">OpenLineage events</a></p>'
         ),
         (
             "<h2>1. Historical lakehouse context</h2>"
@@ -133,7 +168,7 @@ def main():
         ),
         "<h2>2. Validation-only selection</h2>",
         render_table(
-            ["Threshold", "TP", "FP", "FN", "HOLD", "F1", "Proxy cost"],
+            ["Threshold", "TP", "FP", "FN", "HOLD", "Recall", "End-to-end recall", "F1", "Proxy cost"],
             [
                 [
                     cand["threshold"],
@@ -141,6 +176,8 @@ def main():
                     cand["metrics"]["fp"],
                     cand["metrics"]["fn"],
                     cand["metrics"]["hold"],
+                    cand["metrics"]["recall"],
+                    cand["metrics"]["end_to_end_recall"],
                     cand["metrics"]["f1"],
                     cand["metrics"]["cost"],
                 ]
@@ -180,8 +217,13 @@ def main():
                     ["Audit entries", anchor["count"]],
                 ],
             ),
-            "<p>These measured callback times do not establish real-time field performance.</p>",
-            "<h2>5. Sealed test evaluation</h2>",
+            "<p>Timing comes from nonempty batches in the saved Spark controls. "
+            "It measures callback duration.</p>",
+            "<h2>5. Receiver tickets and sealed test evaluation</h2>",
+            render_table(
+                ["Ticket", "Action key", "Receiver commit (UTC)"],
+                [[t["ticket_id"], t["id"], t["created_utc"]] for t in tickets.values()],
+            ),
         ]
     )
 
@@ -216,19 +258,10 @@ def main():
         [
             "<h2>6. Auditable action trace</h2>",
             render_table(
-                ["Decision", "Record", "Status", "Proposer", "Reviewer"],
-                [
-                    [
-                        d["id"][:16],
-                        d["payload"]["event"]["record_id"],
-                        d["status"],
-                        d["proposer"],
-                        d["reviewer"],
-                    ]
-                    for d in snapshot["decisions"]
-                    if d["status"] in ("DISPATCHED", "REJECTED")
-                ],
+                ["Record", "Sensor", "Source row", "Action key", "Score", "Actors", "Ticket", "Audit sequence"],
+                trace_rows,
             ),
+            "</html>",
         ]
     )
 
@@ -241,13 +274,22 @@ def main():
         work_dir / "gold_context.json",
         work_dir / "handoff.json",
         work_dir / "candidate_policy.json",
-        Path(__file__).resolve().parents[1] / "data/upstream/gold_lab3.json",
+        gold_path,
         *stream_files,
     ]
     if sealed_test:
         lineage_inputs.append(work_dir / "test_metrics_TA.json")
 
-    to_dataset = lambda p: {"namespace": p.resolve().parent.as_uri(), "name": p.name}
+    def to_dataset(path: Path) -> dict:
+        resolved = path.resolve()
+        if resolved.is_relative_to(root):
+            name = resolved.relative_to(root).as_posix()
+        elif resolved.is_relative_to(work_dir.resolve()):
+            name = (Path("work") / resolved.relative_to(work_dir.resolve())).as_posix()
+        else:
+            name = f"external/{path.name}"
+        return {"namespace": f"urn:uet-dis:lab4:{policy['team_id']}:artifacts", "name": name}
+
     base_event = {
         "producer": "urn:uet-dis:lab4:dashboard:v1",
         "schemaURL": "https://openlineage.io/spec/2-0-2/OpenLineage.json#/$defs/RunEvent",

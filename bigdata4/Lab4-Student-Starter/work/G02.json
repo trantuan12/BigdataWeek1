@@ -1,0 +1,34 @@
+{
+  "probe": "viewer-review",
+  "expected": 403,
+  "observed": 403,
+  "expected_error": "role required: reviewer",
+  "passed": true,
+  "response": {
+    "error": "role required: reviewer"
+  },
+  "run_scope": "Isolated loopback Action Server with the same locked policy. Official Python HTTP adapter seeded the decision ledger for this RBAC control.",
+  "policy_id": "d6f6c09805b027415068f1a747f36ad51b6fdc57d0ebfaf11e40d34fdaa73b85",
+  "actor": "member-E",
+  "actor_roles": [
+    "reader"
+  ],
+  "tested_pending_decision_id": "027a965fa722cdf20727b01ab5ca9647b2c42ce5875e872e79d0cb853cc52246",
+  "business_state_unchanged": true,
+  "business_state_before_sha256": "6300b28ee4eb14a0309034daca2e38de268cb3771fe086e87d5cf083206094da",
+  "business_state_after_sha256": "6300b28ee4eb14a0309034daca2e38de268cb3771fe086e87d5cf083206094da",
+  "audits_before": 603,
+  "audits_after": 604,
+  "denial_audit_entry": {
+    "action": "DENIED",
+    "actor": "member-E",
+    "details": {
+      "reason": "role required: reviewer"
+    },
+    "hash": "b8f986b8bc33bba5400375d32ce8d7886266ca5c9f7c070699276c3432ad7ebe",
+    "object_id": "",
+    "prev_hash": "0be1f4a9e08938028b6b79f70c6f52ca6bffce2861f2c575dcc78a0581794020",
+    "seq": 604,
+    "time_utc": "2026-11-29T12:32:27.865090+00:00"
+  }
+}

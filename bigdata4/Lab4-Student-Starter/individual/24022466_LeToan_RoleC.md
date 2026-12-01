@@ -52,8 +52,6 @@ T2 dùng baseline Median/MAD của T1 và 600 quan sát Validation ngày 2026-02
 | 0:40–1:20 | Mở báo cáo Validation. So sánh ngưỡng `1.50` và `2.00` bằng chi phí 804 và 840, rồi giải thích tác động của ba ca FN chênh lệch. |
 | 1:20–2:00 | Dùng 20 ca `HOLD` và bốn dương tính bị giữ để giải thích hai mẫu số recall. |
 
-Dàn ý và lệnh chạy lại có trong hồ sơ kỹ thuật TV3. Demo trực tiếp hoặc video cá nhân đang chờ thực hiện. [Dàn ý và lệnh](tv3/README.md)
-
 ## Phần 3 — Câu hỏi vấn đáp (10 điểm)
 
 **Khi nào Eligible Recall tăng trong khi End-to-End Recall giảm?**

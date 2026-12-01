@@ -11,3 +11,6 @@ templates/decision_impl.py text eol=crlf
 # The preliminary policy also records the exact bytes of its replay module.
 individual/tv3/replay_validation_impl.py text eol=lf
 individual/tv3/*.json text eol=lf
+
+# Keep the exact bytes hashed in Role B's report and cross-check JSON.
+individual/tv2/fit_baseline_tv2.py text eol=lf

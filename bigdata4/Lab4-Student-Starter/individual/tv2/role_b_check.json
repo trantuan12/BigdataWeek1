@@ -167,6 +167,40 @@
         }
       },
       "pass": true
+    },
+    "B7_dashboard_and_policy_binding": {
+      "policy_id": "d6f6c09805b027415068f1a747f36ad51b6fdc57d0ebfaf11e40d34fdaa73b85",
+      "policy_and_lock_bound": true,
+      "dashboard_present": true,
+      "dashboard_gold_rows": {
+        "zone-1": {
+          "n_observations": 2430,
+          "weighted_mean_4dp": "22.3123",
+          "n_late": 55
+        },
+        "zone-2": {
+          "n_observations": 2430,
+          "weighted_mean_4dp": "22.8136",
+          "n_late": 55
+        },
+        "zone-3": {
+          "n_observations": 2425,
+          "weighted_mean_4dp": "23.3132",
+          "n_late": 55
+        },
+        "zone-4": {
+          "n_observations": 2425,
+          "weighted_mean_4dp": "23.3979",
+          "n_late": 55
+        }
+      },
+      "dashboard_matches_weighted_gold": {
+        "zone-1": true,
+        "zone-2": true,
+        "zone-3": true,
+        "zone-4": true
+      },
+      "pass": true
     }
   },
   "inputs": {

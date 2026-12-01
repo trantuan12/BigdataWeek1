@@ -15,7 +15,11 @@ Checks (all written to individual/tv2/role_b_check.json):
       a historical late row before cutoff is retained.
   B6  Gold weighted site means = sum(sum_temperature_c) / sum(n_observations), compared with
       the (wrong) unweighted mean of daily means, and re-derived from the 9,710 Silver rows.
+  B7  Policy/lock binding & Dashboard Section 1 cross-check: candidate_policy.json and
+      lock_receipt.json match baseline_sha256, handoff_sha256, and decision_code_sha256;
+      work/dashboard.html renders the exact weighted Gold site means (4dp).
 """
+import re
 import sys
 from collections import defaultdict
 from datetime import datetime, timezone
@@ -285,6 +289,51 @@ def main() -> None:
         "gold_day_rows_not_matching_silver": day_mismatch,
         "sites": sites,
         "pass": len(gold) == 20 and not day_mismatch and all(v["matches_silver"] for v in sites.values()),
+    }
+
+    # B7 Policy / Lock receipt binding and Dashboard Section 1 cross-check
+    policy = read_json(ROOT / "work/candidate_policy.json")
+    lock_receipt = read_json(ROOT / "work/lock_receipt.json")
+    dashboard_path = ROOT / "work/dashboard.html"
+    code_sha = file_sha(ROOT / "templates/decision_impl.py")
+    baseline_sha = digest(baseline_tv2)
+    handoff_sha = digest(handoff)
+    dashboard_rows = {}
+    if dashboard_path.exists():
+        html_text = dashboard_path.read_text(encoding="utf-8")
+        for m in re.finditer(
+            r"<tr><td>(zone-\d+)</td><td>(\d+)</td><td>(\d+\.\d{4})</td><td>(\d+)</td></tr>",
+            html_text,
+        ):
+            dashboard_rows[m.group(1)] = {
+                "n_observations": int(m.group(2)),
+                "weighted_mean_4dp": m.group(3),
+                "n_late": int(m.group(4)),
+            }
+    dashboard_matches = {
+        name: (
+            name in dashboard_rows
+            and dashboard_rows[name]["n_observations"] == sites[name]["n_observations"]
+            and dashboard_rows[name]["weighted_mean_4dp"] == sites[name]["dashboard_4dp"]
+            and dashboard_rows[name]["n_late"] == sites[name]["n_late"]
+        )
+        for name in sorted(sites)
+    }
+    policy_bound = (
+        policy.get("baseline_sha256") == baseline_sha
+        and policy.get("handoff_sha256") == handoff_sha
+        and policy.get("decision_code_sha256") == code_sha
+        and lock_receipt.get("policy_id") == policy.get("policy_id")
+        and lock_receipt.get("handoff_sha256") == handoff_sha
+        and lock_receipt.get("decision_code_sha256") == code_sha
+    )
+    checks["B7_dashboard_and_policy_binding"] = {
+        "policy_id": policy.get("policy_id"),
+        "policy_and_lock_bound": policy_bound,
+        "dashboard_present": dashboard_path.exists(),
+        "dashboard_gold_rows": dashboard_rows,
+        "dashboard_matches_weighted_gold": dashboard_matches,
+        "pass": policy_bound and dashboard_path.exists() and all(dashboard_matches.values()),
     }
 
     report["inputs"] = {

@@ -1,5 +1,7 @@
 # Lab 4 phần B — Lê Ngọc Minh Cường (TV2, 24022277)
 
+> Báo cáo cá nhân đầy đủ theo mẫu nhóm xem tại [`individual/24022277_LeNgocMinhCuong_RoleB.md`](../24022277_LeNgocMinhCuong_RoleB.md).
+
 ## Kết quả T1 (Baseline & kiểm tra cutoff hai chiều)
 
 - [`fit_baseline`](../../templates/decision_impl.py) và bản cài đặt độc lập của TV2 [`fit_baseline_tv2.py`](fit_baseline_tv2.py) tính `median_c`, `mad_c`, `scale_c` cho từng `sensor_id` bằng số học `Decimal` chính xác, chỉ làm tròn `ROUND_HALF_UP` ở bước xuất chuỗi (2 chữ số thập phân cho `median_c`, `mad_c`; 6 chữ số thập phân cho `scale_c`).

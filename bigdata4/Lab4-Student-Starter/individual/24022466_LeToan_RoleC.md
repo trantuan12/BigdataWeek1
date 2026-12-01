@@ -68,4 +68,4 @@ Eligible Recall chỉ lấy các dương tính đủ điều kiện, với mẫu
 
 900 giây vẫn đủ điều kiện. Độ trễ lớn hơn 900 giây chuyển quan sát sang `HOLD` bất kể điểm. Với quan sát đúng hạn, hợp đồng so điểm đã làm tròn với ngưỡng. Điểm làm tròn bằng ngưỡng được `ALERT`.
 
-**Khai báo hỗ trợ.** Codex hỗ trợ triển khai hai hàm T2, xây dựng kiểm thử biên, chạy và đối chiếu hiệu chỉnh, và soạn hồ sơ này từ các kết quả đã kiểm tra.
+**Trạng thái hoàn thiện.** Đã hoàn thành mã nguồn T2, kiểm thử, hiệu chỉnh trên Validation và báo cáo cá nhân. Kịch bản demo 2 phút đã sẵn sàng.

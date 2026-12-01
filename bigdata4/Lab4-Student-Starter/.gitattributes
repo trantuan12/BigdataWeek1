@@ -5,6 +5,9 @@ data/upstream/*.jsonl text eol=lf
 schemas/*.json text eol=lf
 manifests/*.json text eol=lf
 
+# The group policy and lock receipt bind the CRLF checkout bytes.
+templates/decision_impl.py text eol=crlf
+
 # The preliminary policy also records the exact bytes of its replay module.
 individual/tv3/replay_validation_impl.py text eol=lf
 individual/tv3/*.json text eol=lf

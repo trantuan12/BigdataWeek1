@@ -1,11 +1,13 @@
 # Lab 4 phần C — Lê Toàn (TV3, 24022466)
 
+[Báo cáo cá nhân và câu hỏi vấn đáp](../24022466_LeToan_RoleC.md)
+
 ## Kết quả T2
 
 - [Mã chấm điểm và tính chỉ số](../../templates/decision_impl.py) thực hiện `score_event` và `evaluate` theo `decision_contract.json`.
 - [Báo cáo Validation](validation_report.json) chứa 17 chỉ số cho từng cấu hình, gồm 5 ngưỡng và hai phương án đối chứng `never_alert` và `temperature_ge_30`. [Dự đoán Validation](validation_predictions.json) ghi lại điểm, tuyến và lý do của 600 bản ghi ở ngưỡng được chọn.
 - [Candidate policy tạm](candidate_policy.json) là kết quả của CLI `calibrate` với [mô-đun chạy lại Validation](replay_validation_impl.py). Mô-đun này gọi trực tiếp hai hàm TV3 và đọc [baseline tham chiếu](baseline.json) đã tính từ 9.710 bản ghi Silver `course-fallback` cho 20 cảm biến. `decision_code_sha256` trong JSON là hash của mô-đun chạy lại. Hash ở `contributions.csv` là hash của template chung tại thời điểm bàn giao TV3.
-- Lượt T2 dùng `team-01` theo `config/local.json` và nhãn ngày 2026-02-10. Sau khi tích hợp baseline của TV2 và khóa ngữ nghĩa của TV4, chạy lại CLI với `templates/decision_impl.py` để tạo `work/candidate_policy.json` chính thức trước khi nhóm khởi tạo sandbox.
+- Lượt T2 dùng `team-01` theo `config/local.json` và nhãn ngày 2026-02-10. Nhóm đã tích hợp baseline của TV2 và khóa ngữ nghĩa của TV4, hiệu chỉnh lại rồi khóa policy. [Báo cáo tích hợp](../../work/validation_report.json) · [Policy của nhóm](../../work/candidate_policy.json) · [Biên nhận khóa](../../work/lock_receipt.json)
 
 ## Demo cá nhân trong 2 phút
 
@@ -25,9 +27,9 @@ Chạy lại lượt T2 với baseline tham chiếu và lưu kết quả vào th
 python tools/run_lab.py calibrate --trusted-manifest manifests/inputs_convenience.json --team team-01 --impl individual/tv3/replay_validation_impl.py --out (Join-Path $env:TEMP 'lab4-tv3-validation')
 ```
 
-Lệnh nhóm chạy lại sau khi ghép code và chốt ID nhóm áp dụng cho lượt chạy.
+Chạy lại trên mã nhóm đã tích hợp và ghi kết quả vào thư mục tạm.
 
 ```powershell
 python -m unittest discover -s tests -v
-python tools/run_lab.py calibrate --trusted-manifest manifests/inputs_convenience.json --team team-01
+python tools/run_lab.py calibrate --trusted-manifest manifests/inputs_convenience.json --team team-01 --out (Join-Path $env:TEMP 'lab4-tv3-integrated')
 ```
